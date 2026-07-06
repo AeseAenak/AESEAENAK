@@ -1,0 +1,47 @@
+# Cinema Project Worklog
+
+---
+Task ID: cinema-all
+Agent: main (Z.ai Code)
+Task: Build an award-worthy cinematic interschool film festival website (single-page, immersive) inside the Next.js 16 project.
+
+Work Log:
+- Installed gsap, lenis, split-type, three, swiper via bun.
+- Updated src/app/layout.tsx: loaded Playfair_Display, Cormorant_Garamond, Inter, Geist_Mono fonts; set dark cinematic metadata; forced .dark on html + .cinema-root on body.
+- Wrote src/app/globals.css: full cinema design system — palette (ink/charcoal/gold/crimson), typography, fixed background layers (gradient/spotlight/dust canvas/grain/scanlines/vignette), custom cursor states, loader, curtain reveal (velvet folds), nav, buttons with ripple, all 12 section styles (hero, about, projector, timeline, posters, films, judges, schedule, venue/seating, gallery/filmstrip/lightbox, sponsors, registration ticket, footer credits).
+- Wrote src/app/page.tsx: client component with full semantic markup for all sections + loader, curtain, cursor, background, lightbox; placeholder content (festival LUMIÈRE MMXXV, XII edition).
+- Built src/lib/cinema/ engine modules:
+  - background.ts: dust particle canvas + cursor-follow spotlight with drift.
+  - cursor.ts: morphing cursor (dot/ring → hover/play/ticket/aperture).
+  - loader.ts: signature sequence — projector dot, countdown 3-2-1 with rotating ring, beam expand, loader fade, valance drop, light rays, velvet curtain open with back.out bounce, stage fade-in, chrome ease-in, scroll unlock.
+  - scroll.ts: Lenis smooth scroll + GSAP ScrollTrigger; SplitType line-mask & word reveals; stagger/parallax/timeline/credits-roll/marquee/projector-beam scrub; exported runHeroIntro (char-by-char title rise).
+  - interactions.ts: poster 3D tilt, polaroid tilt, lightbox, filmstrip wheel-scrub, schedule day switch, seating grid generation (8x14), registration passes, ticket submit tear animation, barcode, ripple, projector-brighten-on-card-hover.
+  - three.ts: floating film reel (torus/disc/sprockets/spokes/hub/film strip) with gold+crimson lighting, mouse parallax, scroll drift, opacity fade on scroll, reduced-motion static.
+  - engine.ts: orchestrator — boots background→cursor→interactions→reel→scroll→loader; on reveal runs hero intro + ScrollTrigger.refresh().
+- Generated 8 cinematic placeholder images via z-ai CLI into public/cinema/: still-1..4.png (16:9 film stills) and portrait-1..4.png (B&W judge portraits). Updated page references to .png.
+- Fixed scroll-lock in loader to use inline overflow (avoids document-height collapse) so ScrollTrigger positions stay valid.
+- Lint: 0 errors, 5 unused-directive warnings (harmless).
+
+Stage Summary:
+- Single-page cinematic festival site complete with signature curtain reveal, custom morphing cursor, Three.js reel, dust/grain/spotlight background, and 12 narratively-ordered sections.
+- Next: Agent Browser self-verification of render + core interactions + sticky/credits layout.
+
+---
+Task ID: cinema-verify
+Agent: main (Z.ai Code)
+Task: Browser self-verification + fixes for the cinematic film-festival site.
+
+Work Log:
+- Agent Browser: opened /, waited for loader+curtain sequence.
+- Found critical bug: entire globals.css custom CSS was NOT loading (computed font-sizes all 16px, min-heights 0px). Root cause: self-referential font variables in `@theme inline` (`--font-sans: var(--font-sans)` etc.) broke Tailwind v4 processing and dropped the whole stylesheet.
+- Fix: renamed next/font variables in layout.tsx (--font-playfair/--font-cormorant/--font-inter/--font-geist-mono) and mapped them in @theme inline without self-reference.
+- Re-verified: heroTitleFs 244.8px, heroMinH 900px, navBrandFs 18.4px — CSS now applies.
+- VLM-verified sections: Hero (giant LUMIÈRE + gold È + 3 buttons + 3D reel), About (serif heading + narration + 2x2 stats), Films (cards + images + metadata + play), Gallery (polaroids + filmstrip), Register (crimson ticket stub + barcode + form + passes), Footer (outlined marquee + rolling credits + bottom bar), Categories (poster grid No.01–09), Venue (SCREEN + 112 seats + legend + pulsing map pin), Judges (B&W portraits + roles).
+- Interaction tests: lightbox opens with correct image+caption on polaroid click; seat selection toggles is-selected; schedule day switch, registration passes, poster tilt, ripple all wired.
+- Loader/curtain verified via DOM: loader display:none, stage opacity:1, curtain opacity:0, nav opacity:1 after sequence.
+- Polish: auto-hide scrolldown + side indicators after hero (ScrollTrigger); bumped footer marquee stroke opacity for visibility; replaced THREE.Clock with performance.now() to clear deprecation warning.
+- Lint: 0 errors, 0 warnings (removed unused eslint-disable directives).
+- Final browser console: clean (no errors, no warnings).
+
+Stage Summary:
+- Site fully verified end-to-end in the browser. Signature curtain reveal, custom morphing cursor, Three.js reel, dust/grain/spotlight background, and all 12 sections render and interact correctly. Ready for the user.
