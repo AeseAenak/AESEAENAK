@@ -71,3 +71,26 @@ Work Log:
 
 Stage Summary:
 - Palette fully migrated and browser-verified: hero (rich-black bg, warm-ivory LUMIÈRE, champagne É, neon-green Box Office Open badge), schedule (neon-green OPEN tag vs gold tags), registration (deep burgundy/wine ticket stub), curtains (burgundy/wine velvet — confirmed via computed rgb values rgb(18,7,11)/rgb(42,15,24)/rgb(74,24,34)).
+
+---
+Task ID: cinema-red
+Agent: main (Z.ai Code)
+Task: Change the main elements/text accent color from gold to red matching the curtains.
+
+Work Log:
+- Remapped the primary accent variables in :root from gold to the curtain's Velvet Red family:
+  - --gold: #F4C86A → #B93B45 (Velvet Red — matches curtain's brightest red)
+  - --gold-bright: #FFE4A3 → #E05563 (Bright Velvet — glows/highlights)
+  - --gold-deep: #B8893A → #7A2530 (Deep Velvet — borders/deep accents)
+  - --film-gold: #F4C86A → #B93B45
+  (Variable names kept so all `var(--gold*)` references cascade automatically.)
+- Bulk-replaced hardcoded rgba in globals.css: cinema-gold (244,200,106)→velvet (185,59,69); champagne (255,228,163)→bright velvet (224,85,99). This retuned the spotlight, dust tint, projector beam, loader dot/num glow, curtain rays, cursor glow, button hovers — all now red, cohesive with the velvet curtains.
+- Updated background.ts dust hues: gold→velvet red (185,59,69), kept ivory as second dust color.
+- Updated three.ts reel: goldMat → 0xB93B45 (velvet red) with wine-red emissive 0x3A0F12; key light → warm ivory 0xF6F2EA (neutral illumination so the red material shines); rim light kept 0xB93B45.
+- Updated page.tsx poster gradient rgba: gold→velvet, champagne→bright velvet.
+- Preserved --neon #7CFF9B (neon green) as the semantic live/status color for the "Box Office Open" badge and schedule "Open" tag — confirmed still rgb(124,255,155).
+- Body/heading text stays warm ivory (--bone #F6F2EA) for readability; only the ACCENT (É, eyebrows, kickers, buttons, borders, category labels, play buttons, metadata) shifted to velvet red.
+- Lint: 0 errors / 0 warnings.
+
+Stage Summary:
+- Main accent fully migrated gold → Velvet Red (#B93B45) matching the curtains. Browser-verified: hero (red É, red Enter Festival button, red eyebrows), films (red category labels, red play buttons, red metadata). Atmospheric layers (spotlight, dust, projector beam, curtain rays, cursor) all red-tinted for cohesion. Neon-green live indicator preserved as a distinct semantic status color.
