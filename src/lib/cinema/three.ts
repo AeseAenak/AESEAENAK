@@ -31,7 +31,7 @@ export function initReel3D(reducedMotion: boolean) {
     scene.add(reel);
 
     const darkMat = new THREE.MeshStandardMaterial({ color: 0x14161D, metalness: 0.8, roughness: 0.4 });
-    const goldMat = new THREE.MeshStandardMaterial({ color: 0xB93B45, metalness: 0.85, roughness: 0.35, emissive: 0x3A0F12, emissiveIntensity: 0.5 });
+    const goldMat = new THREE.MeshStandardMaterial({ color: 0xF0A040, metalness: 0.85, roughness: 0.3, emissive: 0x5A3210, emissiveIntensity: 0.5 });
 
     // outer rim (torus)
     const rim = new THREE.Mesh(new THREE.TorusGeometry(2.1, 0.16, 24, 80), darkMat);
@@ -84,7 +84,7 @@ export function initReel3D(reducedMotion: boolean) {
     const key = new THREE.DirectionalLight(0xF6F2EA, 2.0);
     key.position.set(3, 4, 5);
     scene.add(key);
-    const rimLight = new THREE.DirectionalLight(0xB93B45, 0.55);
+    const rimLight = new THREE.DirectionalLight(0x4FC8DC, 0.7);
     rimLight.position.set(-4, -2, 2);
     scene.add(rimLight);
     scene.add(new THREE.AmbientLight(0x444444, 0.6));

@@ -237,10 +237,10 @@ export default function Home() {
                     style={{
                       background:
                         i % 3 === 0
-                          ? "radial-gradient(circle at 50% 30%, rgba(185,59,69,0.5), transparent 60%), radial-gradient(circle at 70% 90%, rgba(185,59,69,0.4), transparent 60%)"
+                          ? "radial-gradient(circle at 50% 30%, rgba(240,160,64,0.5), transparent 60%), radial-gradient(circle at 70% 90%, rgba(240,160,64,0.4), transparent 60%)"
                           : i % 3 === 1
-                          ? "radial-gradient(circle at 30% 70%, rgba(224,85,99,0.4), transparent 55%), linear-gradient(180deg, #14161D, #050608)"
-                          : "radial-gradient(circle at 60% 40%, rgba(185,59,69,0.45), transparent 55%), radial-gradient(circle at 20% 80%, rgba(185,59,69,0.3), transparent 60%)",
+                          ? "radial-gradient(circle at 30% 70%, rgba(255,185,94,0.4), transparent 55%), linear-gradient(180deg, #14161D, #050608)"
+                          : "radial-gradient(circle at 60% 40%, rgba(240,160,64,0.45), transparent 55%), radial-gradient(circle at 20% 80%, rgba(240,160,64,0.3), transparent 60%)",
                     }}
                   />
                   <div className="c-poster__veil" />

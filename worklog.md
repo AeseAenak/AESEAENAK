@@ -94,3 +94,27 @@ Work Log:
 
 Stage Summary:
 - Main accent fully migrated gold → Velvet Red (#B93B45) matching the curtains. Browser-verified: hero (red É, red Enter Festival button, red eyebrows), films (red category labels, red play buttons, red metadata). Atmospheric layers (spotlight, dust, projector beam, curtain rays, cursor) all red-tinted for cohesion. Neon-green live indicator preserved as a distinct semantic status color.
+
+---
+Task ID: cinema-teal-orange
+Agent: main (Z.ai Code)
+Task: Change color scheme to teal (background ambience) + orange/gold (main text & highlight) — cinematic teal-orange grade.
+
+Work Log:
+- Remapped :root palette to a teal-and-orange cinema grade:
+  - Backgrounds: --ink #050A0C (rich teal-black), --charcoal #081318 (midnight teal), --gradient-dark #02070A, --graphite/smoke/ash all teal-tinted.
+  - Added teal ambience vars: --teal #0A1F28, --teal-deep #061419, --teal-glow #1B6B7E, --teal-bright #4FC8DC.
+  - Accents: --gold #F0A040 (orange-gold), --gold-bright #FFB95E (bright orange), --gold-deep #B86D28 (deep orange).
+  - Body text stays warm ivory (--bone #F6F2EA) for readability; neon green live badge preserved.
+- Converted ambient layers to TEAL: background gradient radials (top/bottom/side), spotlight glow — all now teal/cyan glows against the teal-black.
+- Converted velvet CURTAINS to deep teal velvet: panel folds now #061419 → #0A2530 → #14505C → #103E4A; valance + scallop matched. Warm orange-gold light rays flood through as they part = signature teal-orange split.
+- Bulk-converted all remaining red rgba → warm orange-gold: loader projector dot/beam/num glow, curtain rays, cursor glow, button hovers, projector lens/beam, curtain fold shimmer — all now orange-gold (warm light) against the teal ambience.
+- Ticket stub gradient → deep teal (teal-deep → teal → ink) with orange-gold barcode/text.
+- Hero title LUMIÈRE color: --bone → --gold (orange-gold main text); É accent → --gold-bright (brighter orange highlight) per "main text and highlight" request.
+- Dust particles (background.ts): one teal (79,200,220), one ivory — floating in teal ambience.
+- Three.js reel: goldMat → 0xF0A040 orange-gold with warm emissive; RIM LIGHT → 0x4FC8DC teal (teal rim light on orange reel = cinematic teal-orange split); key light warm ivory.
+- Poster gradients (page.tsx): red rgba → orange-gold/bright-orange.
+- Lint: 0 errors / 0 warnings.
+
+Stage Summary:
+- Full teal-and-orange cinematic color grade applied and browser-verified: dark teal-cyan background, orange-gold LUMIÈRE title with brighter orange É, orange-gold buttons/accents, deep-teal velvet curtains parting to warm orange light, teal dust, orange-gold projector beam, orange reel with teal rim light. Neon-green live indicator preserved as semantic status color. Classic Hollywood teal-orange look achieved.
