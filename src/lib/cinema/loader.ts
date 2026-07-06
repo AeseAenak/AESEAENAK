@@ -10,6 +10,7 @@ export function initLoader(reducedMotion: boolean, onReveal: () => void) {
   const nav = document.querySelector<HTMLElement>("[data-nav]");
   const side = document.querySelector<HTMLElement>("[data-side]");
   const scrolldown = document.querySelector<HTMLElement>("[data-scrolldown]");
+  const navLive = document.querySelector<HTMLElement>("[data-nav-live]");
 
   if (!loader || !curtain || !stage) {
     onReveal();
@@ -98,7 +99,7 @@ export function initLoader(reducedMotion: boolean, onReveal: () => void) {
   tl.to(stage, { opacity: 1, duration: 1.2, ease: "power2.out" }, "<0.3");
 
   // 10. UI chrome eases in
-  tl.to([nav, side, scrolldown], { opacity: 1, y: 0, duration: 1, ease: "power3.out", stagger: 0.1 }, "-=0.6");
+  tl.to([nav, side, scrolldown, navLive].filter(Boolean) as HTMLElement[], { opacity: 1, y: 0, duration: 1, ease: "power3.out", stagger: 0.1 }, "-=0.6");
 
   // 11. brighten rays then fade
   tl.to(rays, { opacity: 0.0, duration: 1.4, ease: "power2.out" }, "-=0.8");

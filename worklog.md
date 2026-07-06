@@ -45,3 +45,29 @@ Work Log:
 
 Stage Summary:
 - Site fully verified end-to-end in the browser. Signature curtain reveal, custom morphing cursor, Three.js reel, dust/grain/spotlight background, and all 12 sections render and interact correctly. Ready for the user.
+
+---
+Task ID: cinema-palette
+Agent: main (Z.ai Code)
+Task: Re-skin the entire site to the user's specified 11-color cinema palette.
+
+Work Log:
+- Remapped :root CSS variables to the exact spec:
+  - --ink #050608 (Rich Black, primary bg), --charcoal #090B10 (Midnight Black, cards), --gradient-dark #030406 (Charcoal)
+  - --bone #F6F2EA (Warm Ivory text), --stone rgba(246,242,234,0.72) (Soft Ivory secondary text), added --stone-dim rgba(...,0.42) for decorative text
+  - --gold #F4C86A (Cinema Gold), --gold-bright #FFE4A3 (Champagne Gold)
+  - --crimson #B93B45 (Velvet Red), added --burgundy #2A0F18, --wine #12070B
+  - added --neon #7CFF9B (Neon Green, live/success)
+- Bulk-replaced all hardcoded rgba in globals.css: ivory 245,241,232→246,242,234; gold 212,175,106→244,200,106; champagne 243,207,134→255,228,163; velvet 177,18,38→185,59,69.
+- Enriched .cinema-bg__gradient with Charcoal/Wine/Burgundy radial tints + gradient-dark layer.
+- Retuned the velvet curtains to the new palette: panel folds now Wine/Burgundy/#4A1822/#3D141F; fold shimmer = champagne + velvet-red; valance + scallop matched. Fixed the curtain-rays glow (was 0.0 opacity → now visible champagne radial as curtains part).
+- Updated dust canvas hues (background.ts) to cinema-gold + warm-ivory.
+- Updated Three.js reel: goldMat 0xF4C86A, key light 0xFFE4A3 (champagne), rim light 0xB93B45 (velvet), darkMat 0x14161D.
+- Updated poster gradient colors in page.tsx (inline styles) to new palette.
+- Switched dim decorative text (eyebrow-dim, loader caption, side reel label, scrolldown) to --stone-dim for hierarchy.
+- Ticket stub gradient → burgundy→wine→ink.
+- Wired Neon Green as a live indicator: added .c-live "Box Office Open" badge with pulsing dot in the nav (grouped with brand in .c-nav__left, hidden under 480px), and .c-show__tag--live modifier for the schedule "Open" tag (neon green, distinct from gold tags). Loader fades the badge in with the rest of the chrome.
+- Lint: 0 errors / 0 warnings.
+
+Stage Summary:
+- Palette fully migrated and browser-verified: hero (rich-black bg, warm-ivory LUMIÈRE, champagne É, neon-green Box Office Open badge), schedule (neon-green OPEN tag vs gold tags), registration (deep burgundy/wine ticket stub), curtains (burgundy/wine velvet — confirmed via computed rgb values rgb(18,7,11)/rgb(42,15,24)/rgb(74,24,34)).

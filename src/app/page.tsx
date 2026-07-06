@@ -62,9 +62,12 @@ export default function Home() {
 
       {/* ============ NAV + INDICATORS ============ */}
       <nav className="c-nav" data-nav>
-        <a href="#hero" className="c-nav__brand" data-cursor="link">
-          LUMI<span>È</span>RE
-        </a>
+        <div className="c-nav__left">
+          <a href="#hero" className="c-nav__brand" data-cursor="link">
+            LUMI<span>È</span>RE
+          </a>
+          <span className="c-live" data-cursor="link" style={{ opacity: 0, willChange: "opacity" }} data-nav-live>Box Office Open</span>
+        </div>
         <div className="c-nav__links">
           <a href="#about" data-cursor="link">About</a>
           <a href="#journey" data-cursor="link">Journey</a>
@@ -234,10 +237,10 @@ export default function Home() {
                     style={{
                       background:
                         i % 3 === 0
-                          ? "radial-gradient(circle at 50% 30%, rgba(212,175,106,0.5), transparent 60%), radial-gradient(circle at 70% 90%, rgba(177,18,38,0.4), transparent 60%)"
+                          ? "radial-gradient(circle at 50% 30%, rgba(244,200,106,0.5), transparent 60%), radial-gradient(circle at 70% 90%, rgba(185,59,69,0.4), transparent 60%)"
                           : i % 3 === 1
-                          ? "radial-gradient(circle at 30% 70%, rgba(243,207,134,0.4), transparent 55%), linear-gradient(180deg, #2a2a31, #050506)"
-                          : "radial-gradient(circle at 60% 40%, rgba(177,18,38,0.45), transparent 55%), radial-gradient(circle at 20% 80%, rgba(212,175,106,0.3), transparent 60%)",
+                          ? "radial-gradient(circle at 30% 70%, rgba(255,228,163,0.4), transparent 55%), linear-gradient(180deg, #14161D, #050608)"
+                          : "radial-gradient(circle at 60% 40%, rgba(185,59,69,0.45), transparent 55%), radial-gradient(circle at 20% 80%, rgba(244,200,106,0.3), transparent 60%)",
                     }}
                   />
                   <div className="c-poster__veil" />
@@ -351,7 +354,7 @@ export default function Home() {
                     <div className="c-show__title">{s.m}</div>
                     <div className="c-show__hall">{s.h}</div>
                   </div>
-                  <div className="c-show__tag">{s.tag}</div>
+                  <div className={`c-show__tag ${s.tag === "Open" ? "c-show__tag--live" : ""}`}>{s.tag}</div>
                 </div>
               ))}
             </div>

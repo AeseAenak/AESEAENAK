@@ -40,7 +40,7 @@ export function initBackground(reducedMotion: boolean) {
           vy: -(Math.random() * 0.22 + 0.05),
           a: Math.random() * 0.5 + 0.1,
           tw: Math.random() * Math.PI * 2,
-          hue: Math.random() > 0.5 ? "243,207,134" : "245,241,232",
+          hue: Math.random() > 0.5 ? "244,200,106" : "246,242,234",
         });
       }
 
