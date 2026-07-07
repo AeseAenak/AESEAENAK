@@ -52,13 +52,24 @@ export default function Home() {
         </div>
       </div>
 
-      {/* ============ CURTAIN REVEAL ============ */}
-      <div className="c-curtain" data-curtain aria-hidden="true">
-        <div className="c-curtain__panel c-curtain__panel--left" data-curtain-left />
-        <div className="c-curtain__panel c-curtain__panel--right" data-curtain-right />
+      {/* ============ CLAPPERBOARD REVEAL ============ */}
+      <div className="c-clapper" data-clapper data-cursor="link" role="button" tabIndex={0} aria-label="Clap the clapperboard to begin the festival">
+        <div className="c-clapper__board" data-clapper-board>
+          <div className="c-clapper__top" data-clapper-top>
+            <div className="c-clapper__stick" />
+          </div>
+          <div className="c-clapper__body">
+            <div className="c-clapper__title">LUMI<em>È</em>RE · MMXXV</div>
+            <div className="c-clapper__row"><span>Production</span><b>Interschool Film Festival</b></div>
+            <div className="c-clapper__row"><span>Scene</span><b>01</b></div>
+            <div className="c-clapper__row"><span>Take</span><b>01</b></div>
+            <div className="c-clapper__row"><span>Director</span><b>—</b></div>
+            <div className="c-clapper__row"><span>Date</span><b>Nov 14 · MMXXV</b></div>
+            <div className="c-clapper__prompt"><i />Tap to Clap<i /></div>
+          </div>
+        </div>
       </div>
-      <div className="c-curtain__valance" data-curtain-valance />
-      <div className="c-curtain__rays" data-curtain-rays />
+      <div className="c-clapper__flash" data-clapper-flash />
 
       {/* ============ NAV + INDICATORS ============ */}
       <nav className="c-nav" data-nav>
@@ -237,10 +248,10 @@ export default function Home() {
                     style={{
                       background:
                         i % 3 === 0
-                          ? "radial-gradient(circle at 50% 30%, rgba(240,160,64,0.5), transparent 60%), radial-gradient(circle at 70% 90%, rgba(240,160,64,0.4), transparent 60%)"
+                          ? "radial-gradient(circle at 50% 30%, rgba(232,85,48,0.5), transparent 60%), radial-gradient(circle at 70% 90%, rgba(232,85,48,0.4), transparent 60%)"
                           : i % 3 === 1
-                          ? "radial-gradient(circle at 30% 70%, rgba(255,185,94,0.4), transparent 55%), linear-gradient(180deg, #14161D, #050608)"
-                          : "radial-gradient(circle at 60% 40%, rgba(240,160,64,0.45), transparent 55%), radial-gradient(circle at 20% 80%, rgba(240,160,64,0.3), transparent 60%)",
+                          ? "radial-gradient(circle at 30% 70%, rgba(255,122,77,0.4), transparent 55%), linear-gradient(180deg, #14161D, #050608)"
+                          : "radial-gradient(circle at 60% 40%, rgba(232,85,48,0.45), transparent 55%), radial-gradient(circle at 20% 80%, rgba(232,85,48,0.3), transparent 60%)",
                     }}
                   />
                   <div className="c-poster__veil" />

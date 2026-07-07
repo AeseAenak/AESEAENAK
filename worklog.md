@@ -118,3 +118,25 @@ Work Log:
 
 Stage Summary:
 - Full teal-and-orange cinematic color grade applied and browser-verified: dark teal-cyan background, orange-gold LUMIÈRE title with brighter orange É, orange-gold buttons/accents, deep-teal velvet curtains parting to warm orange light, teal dust, orange-gold projector beam, orange reel with teal rim light. Neon-green live indicator preserved as semantic status color. Classic Hollywood teal-orange look achieved.
+
+---
+Task ID: cinema-redorange-clapper
+Agent: main (Z.ai Code)
+Task: (1) Shift orange highlights to a red shade; (2) replace curtain-open with an interactive clapperboard clap animation.
+
+Work Log:
+- Color shift (orange → red-orange/vermilion), teal ambience preserved:
+  - --gold #F0A040 → #E85530 (vermilion), --gold-bright #FFB95E → #FF7A4D (bright red-orange), --gold-deep #B86D28 → #8C2E18.
+  - Bulk-replaced rgba in globals.css + page.tsx: orange-gold (240,160,64)→(232,85,48); bright orange (255,185,94)→(255,122,77).
+  - Dust hues: teal + red-orange + ivory mix. Three.js reel goldMat → 0xE85530 (kept teal rim light 0x4FC8DC for teal-orange split).
+- Interactive clapperboard reveal (replaces curtains):
+  - Removed curtain DOM (panels/valance/rays) + curtain CSS block from page.tsx/globals.css.
+  - Added .c-clapper markup: a film clapperboard slate (raised striped top stick with idle bob animation, dark teal body, slate rows Production/Scene/Take/Director/Date, "TAP TO CLAP" pulsing prompt) + a white flash layer.
+  - Rewrote loader.ts: loading timeline (projector dot → countdown 3-2-1 → beam → fade loader, ~6s, finite tweens so onComplete fires) → on complete, clapperboard activates (is-active, pointer-events auto, cursor pointer, role=button tabIndex=0) and waits for the user.
+  - Interaction: click or Enter/Space triggers runClap → adds is-clapped (stick slams down via CSS transition with tiny bounce) → white flash → 0.28s hold → board flies up off-screen (y -120vh, rotate -7, fade) → stage fades in → nav/side/scrolldown/live-badge ease in → scroll unlocked → onReveal (hero intro). 10s auto-clap fallback so no user is ever stuck.
+  - Fixed infinite beam sway (repeat:-1) that was blocking timeline completion → finite repeat. Restructured timeline positions (absolute progress start at 1.2s) to hit ~6s total.
+  - Reduced-motion path: skip clapper+loader, show stage immediately.
+- Lint: 0 errors / 0 warnings. Browser: no errors, no console warnings.
+
+Stage Summary:
+- Verified end-to-end: loader ~6s → clapperboard appears (raised red-orange/black striped stick, teal body, "TAP TO CLAP") → click → stick claps down + white flash + board flies away → hero revealed. Red-orange/vermilion highlights (É, buttons, accents) confirmed against the teal background. Classic cinematic teal-and-red-orange grade with a signature interactive clapperboard opening.
