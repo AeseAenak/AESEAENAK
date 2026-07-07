@@ -162,3 +162,18 @@ Work Log:
 
 Stage Summary:
 - Verified: clapperboard appears clearly OPEN (stick raised ~26°, gently floating), click adds is-clapped → stick smoothly closes (0.34s weighted settle) → warm bloom flash → board glides up and away with depth → hero fades in continuously → chrome eases in. All transitions smooth and pleasing. Auto-clap fallback at 10s.
+
+---
+Task ID: cinema-revert-curtain
+Agent: main (Z.ai Code)
+Task: Revert the clapperboard back to the earlier curtain-raise reveal.
+
+Work Log:
+- Replaced the clapperboard CSS block in globals.css with the teal velvet curtain CSS (.c-curtain / __panel / __valance / __rays, deep-teal folds #061419→#0A2530→#14505C, red-orange fold shimmer + rays).
+- Reverted page.tsx markup: clapperboard DOM → curtain DOM (left/right panels + valance + rays).
+- Rewrote loader.ts to the original automatic curtain-reveal sequence: projector dot → countdown 3-2-1 → beam expand → loader fade → valance drops → light rays → curtains part (back.out bounce, 1.9s) → stage fades in → chrome eases in → rays fade → curtains release → scroll unlock. Non-interactive, fully automatic.
+- Verified no clapperboard references remain anywhere in src (grep clean); curtain refs present in page.tsx/globals.css/loader.ts.
+- Lint: 0/0. Browser: no errors.
+
+Stage Summary:
+- Curtain reveal restored and browser-verified: curtains present (opacity 1) during reveal, then opened & released (opacity 0), stage revealed (opacity 1), nav eased in (opacity 1). The teal velvet curtains parting with warm red-orange light rays is back as the signature opening.

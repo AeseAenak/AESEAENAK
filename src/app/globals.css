@@ -476,143 +476,103 @@
 }
 
 /* ============================================================
-   CLAPPERBOARD REVEAL (signature interaction)
+   CURTAIN REVEAL (signature interaction)
    ============================================================ */
-.c-clapper {
+.c-curtain {
   position: fixed;
   inset: 0;
   z-index: 9000;
-  display: grid;
-  place-items: center;
-  background: radial-gradient(circle at 50% 50%, rgba(0,0,0,0.55), #000 75%);
-  opacity: 0;
   pointer-events: none;
-  will-change: opacity;
-  perspective: 900px;
-  transition: opacity 0.7s ease;
+  display: flex;
 }
-.c-clapper.is-active { opacity: 1; pointer-events: auto; cursor: pointer; }
-.c-clapper__board {
+.c-curtain__panel {
   position: relative;
-  width: min(580px, 88vw);
-  background: linear-gradient(180deg, var(--smoke), var(--charcoal));
-  border: 1px solid var(--ash);
-  border-radius: 6px;
-  box-shadow: 0 40px 90px rgba(0,0,0,0.8), 0 0 0 1px rgba(232,85,48,0.08);
-  transform: translateY(24px) scale(0.96);
-  opacity: 0;
-  transform-origin: center;
-  will-change: transform, opacity;
-  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.7s ease;
-}
-.c-clapper.is-active .c-clapper__board { transform: translateY(0) scale(1); opacity: 1; }
-/* top hinged clapper stick — clearly OPEN, gently floating */
-.c-clapper__top {
-  position: relative;
-  height: 74px;
-  transform-origin: top center;
-  transform: translateY(-16px) perspective(700px) rotateX(-26deg);
-  animation: clap-idle 3.2s ease-in-out infinite;
-  z-index: 3;
+  width: 50%;
+  height: 100%;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,0.6) 0%, transparent 8%, transparent 92%, rgba(0,0,0,0.6) 100%),
+    repeating-linear-gradient(
+      90deg,
+      #061419 0px,
+      #0A2530 18px,
+      #14505C 30px,
+      #0A2530 46px,
+      #061419 64px,
+      #103E4A 82px,
+      #081820 100px
+    );
+  box-shadow: inset 0 0 120px rgba(0,0,0,0.75);
   will-change: transform;
 }
-.c-clapper.is-clapped .c-clapper__top {
-  animation: none;
-  transform: translateY(0) perspective(700px) rotateX(0deg);
-  transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
-}
-@keyframes clap-idle {
-  0%, 100% { transform: translateY(-16px) perspective(700px) rotateX(-26deg); }
-  50% { transform: translateY(-21px) perspective(700px) rotateX(-26deg); }
-}
-.c-clapper__stick {
+.c-curtain__panel--left { transform-origin: left center; }
+.c-curtain__panel--right { transform-origin: right center; }
+/* fold highlights */
+.c-curtain__panel::before {
+  content: "";
   position: absolute;
   inset: 0;
-  background: repeating-linear-gradient(115deg, #050A0C 0 38px, var(--gold) 38px 78px);
-  border-radius: 6px 6px 2px 2px;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    rgba(255, 122, 77, 0.08) 22px,
+    transparent 44px,
+    rgba(232, 85, 48, 0.07) 55px,
+    rgba(0, 0, 0, 0.3) 66px,
+    transparent 88px
+  );
+  mix-blend-mode: overlay;
 }
-.c-clapper__stick::after {
+.c-curtain__panel::after {
   content: "";
   position: absolute;
-  left: 0; right: 0; bottom: -3px;
-  height: 3px;
-  background: var(--gold);
-  box-shadow: 0 0 14px rgba(232,85,48,0.65);
+  top: 0;
+  bottom: 0;
+  width: 30px;
+  box-shadow: 0 0 40px rgba(0,0,0,0.6);
 }
-/* body slate */
-.c-clapper__body {
-  padding: 1.7rem 1.9rem 1.9rem;
-  display: grid;
-  gap: 0.65rem;
-}
-.c-clapper__row {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  font-family: var(--font-mono), monospace;
-  font-size: 0.74rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--bone);
-  border-bottom: 1px dashed var(--ash);
-  padding-bottom: 0.55rem;
-}
-.c-clapper__row:last-of-type { border-bottom: 0; }
-.c-clapper__row span { color: var(--stone); }
-.c-clapper__row b { color: var(--gold-bright); font-weight: 500; }
-.c-clapper__title {
-  font-family: var(--font-display), serif;
-  font-weight: 600;
-  font-size: 1.05rem;
-  letter-spacing: 0.08em;
-  color: var(--bone);
-}
-.c-clapper__title em { color: var(--gold); font-style: normal; }
-.c-clapper__prompt {
-  margin-top: 0.9rem;
-  text-align: center;
-  font-family: var(--font-mono), monospace;
-  font-size: 0.72rem;
-  letter-spacing: 0.36em;
-  text-transform: uppercase;
-  color: var(--gold);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.7rem;
-}
-.c-clapper__prompt::before, .c-clapper__prompt::after {
-  content: "";
-  width: 26px;
-  height: 1px;
-  background: var(--gold-deep);
-}
-.c-clapper__prompt i {
-  width: 8px; height: 8px; border-radius: 50%;
-  background: var(--gold);
-  box-shadow: 0 0 10px var(--gold);
-  animation: clap-pulse 1.4s ease-in-out infinite;
-}
-.c-clapper.is-clapped .c-clapper__prompt { opacity: 0; transition: opacity 0.3s ease; }
-@keyframes clap-pulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.35; transform: scale(0.65); }
-}
-/* screen flash on clap — warm, soft bloom */
-.c-clapper__flash {
+.c-curtain__panel--left::after { right: 0; background: linear-gradient(90deg, transparent, rgba(0,0,0,0.5)); }
+.c-curtain__panel--right::after { left: 0; background: linear-gradient(270deg, transparent, rgba(0,0,0,0.5)); }
+
+/* top valance */
+.c-curtain__valance {
   position: fixed;
-  inset: 0;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 90px;
   z-index: 9001;
   pointer-events: none;
-  background: radial-gradient(circle at 50% 42%, rgba(255, 244, 230, 0.98), rgba(255, 200, 160, 0.7) 35%, rgba(232, 85, 48, 0.25) 70%, transparent 90%);
-  opacity: 0;
-  will-change: opacity;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.55), transparent),
+    repeating-linear-gradient(
+      90deg,
+      #061419 0px, #0A2530 24px, #14505C 40px, #081820 60px, #061419 80px
+    );
+  box-shadow: 0 8px 30px rgba(0,0,0,0.65);
+  border-bottom: 2px solid rgba(0,0,0,0.5);
+  transform: translateY(-100%);
+  will-change: transform;
 }
-@media (prefers-reduced-motion: reduce) {
-  .c-clapper__top { animation: none !important; transform: translateY(0) rotateX(0deg) !important; }
-  .c-clapper__prompt i { animation: none; }
-  .c-clapper.is-clapped .c-clapper__top { transition: none; }
+.c-curtain__valance::before {
+  content: "";
+  position: absolute;
+  bottom: -18px;
+  left: 0;
+  right: 0;
+  height: 22px;
+  background: radial-gradient(circle at 20px 0, #14505C 12px, transparent 13px) repeat-x;
+  background-size: 40px 22px;
+}
+
+.c-curtain__rays {
+  position: fixed;
+  inset: 0;
+  z-index: 8999;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 122, 77, 0.22) 0%, rgba(232, 85, 48, 0.10) 35%, transparent 70%);
+  opacity: 0;
+  will-change: opacity, background;
 }
 
 /* ============================================================

@@ -52,24 +52,13 @@ export default function Home() {
         </div>
       </div>
 
-      {/* ============ CLAPPERBOARD REVEAL ============ */}
-      <div className="c-clapper" data-clapper data-cursor="link" role="button" tabIndex={0} aria-label="Clap the clapperboard to begin the festival">
-        <div className="c-clapper__board" data-clapper-board>
-          <div className="c-clapper__top" data-clapper-top>
-            <div className="c-clapper__stick" />
-          </div>
-          <div className="c-clapper__body">
-            <div className="c-clapper__title">LUMI<em>È</em>RE · MMXXV</div>
-            <div className="c-clapper__row"><span>Production</span><b>Interschool Film Festival</b></div>
-            <div className="c-clapper__row"><span>Scene</span><b>01</b></div>
-            <div className="c-clapper__row"><span>Take</span><b>01</b></div>
-            <div className="c-clapper__row"><span>Director</span><b>—</b></div>
-            <div className="c-clapper__row"><span>Date</span><b>Nov 14 · MMXXV</b></div>
-            <div className="c-clapper__prompt"><i />Tap to Clap<i /></div>
-          </div>
-        </div>
+      {/* ============ CURTAIN REVEAL ============ */}
+      <div className="c-curtain" data-curtain aria-hidden="true">
+        <div className="c-curtain__panel c-curtain__panel--left" data-curtain-left />
+        <div className="c-curtain__panel c-curtain__panel--right" data-curtain-right />
       </div>
-      <div className="c-clapper__flash" data-clapper-flash />
+      <div className="c-curtain__valance" data-curtain-valance />
+      <div className="c-curtain__rays" data-curtain-rays />
 
       {/* ============ NAV + INDICATORS ============ */}
       <nav className="c-nav" data-nav>
