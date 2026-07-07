@@ -140,3 +140,25 @@ Work Log:
 
 Stage Summary:
 - Verified end-to-end: loader ~6s → clapperboard appears (raised red-orange/black striped stick, teal body, "TAP TO CLAP") → click → stick claps down + white flash + board flies away → hero revealed. Red-orange/vermilion highlights (É, buttons, accents) confirmed against the teal background. Classic cinematic teal-and-red-orange grade with a signature interactive clapperboard opening.
+
+---
+Task ID: cinema-clapper-smooth
+Agent: main (Z.ai Code)
+Task: Clapperboard should be clearly OPEN at start, CLOSE on click, with smooth/pleasing transitions.
+
+Work Log:
+- Open state refined: stick now holds a clearly-open pose at rotateX(-26deg) (was -22deg); idle animation changed from an angle-bob (-22↔-27deg, which read as ambiguous openness) to a gentle vertical float only (-16↔-21px translateY, angle constant) so it's unambiguously open and softly breathing. Slowed to 3.2s for a calmer feel.
+- Close transition smoothed: was a harsh 0.11s snap → now 0.34s with cubic-bezier(0.16, 1, 0.3, 1) (ease-out-expo-ish) for a weighted, satisfying settle with no jarring bounce.
+- Clapperboard entrance: added graceful fade+rise — overlay opacity 0.7s ease, board scales/translates in (translateY 24px, scale 0.96 → 0) over 0.9s cubic-bezier(0.16,1,0.3,1) when .is-active is added (was a hard opacity toggle).
+- Post-clap reveal timeline retimed for smoothness (absolute positions, no jitter):
+  - soft warm bloom flash peaks at 0.12s (just as the stick lands), 0.6s fade — replaces flat white #fff with a radial warm gradient (ivory center → warm orange → red-orange → transparent) for a cinematic light burst.
+  - board holds its closed pose briefly (0.34s), gently lifts -10px, then glides up off-screen (y -115vh, scale 0.9, rotate -5, fade) over 1.05s with power3.in — graceful exit with depth.
+  - stage fades in behind over 1.2s (power2.out), overlapping the board's departure so the reveal feels continuous.
+  - chrome (nav/side/scrolldown/live) eases in at 0.95s, 1s each, stagger 0.09.
+  - overlay releases at 1.15s, 0.5s fade.
+- Prompt ("TAP TO CLAP") fade lengthened 0.18s → 0.3s ease.
+- Reduced-motion: close transition disabled.
+- Lint: 0/0. Browser: no errors, no console warnings.
+
+Stage Summary:
+- Verified: clapperboard appears clearly OPEN (stick raised ~26°, gently floating), click adds is-clapped → stick smoothly closes (0.34s weighted settle) → warm bloom flash → board glides up and away with depth → hero fades in continuously → chrome eases in. All transitions smooth and pleasing. Auto-clap fallback at 10s.

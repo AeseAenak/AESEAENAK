@@ -51,7 +51,7 @@ export function initLoader(reducedMotion: boolean, onReveal: () => void) {
     if (revealed || clapTimeline) return;
     revealed = true;
 
-    // snap the stick down (CSS transition handles the slam + tiny bounce)
+    // close the stick — smooth weighted settle handled by the CSS transition
     clapper.classList.add("is-clapped");
 
     clapTimeline = gsap.timeline({
@@ -61,31 +61,33 @@ export function initLoader(reducedMotion: boolean, onReveal: () => void) {
       },
     });
 
-    // quick white flash on impact
-    clapTimeline.fromTo(flash, { opacity: 0 }, { opacity: 0.92, duration: 0.07, ease: "power2.out" });
-    clapTimeline.to(flash, { opacity: 0, duration: 0.45, ease: "power2.out" });
+    // soft warm bloom on impact — peaks just after the stick lands
+    clapTimeline.fromTo(flash, { opacity: 0 }, { opacity: 0.9, duration: 0.12, ease: "power2.out" }, 0.12);
+    clapTimeline.to(flash, { opacity: 0, duration: 0.6, ease: "power2.out" });
 
-    // brief hold, then the board flies up & fades like a tossed slate
+    // hold the closed board for a beat so the clap registers, then lift it away gracefully
+    clapTimeline.to(board, { y: -10, duration: 0.34, ease: "power2.out" }, 0.34);
     clapTimeline.to(board, {
-      y: "-120vh",
-      rotation: -7,
+      y: "-115vh",
+      scale: 0.9,
+      rotation: -5,
       opacity: 0,
-      duration: 0.8,
+      duration: 1.05,
       ease: "power3.in",
-    }, "+=0.28");
+    }, 0.68);
 
-    // stage fades in behind it
-    clapTimeline.to(stage, { opacity: 1, duration: 1.0, ease: "power2.out" }, "<0.12");
+    // stage gently fades in behind the departing board
+    clapTimeline.to(stage, { opacity: 1, duration: 1.2, ease: "power2.out" }, 0.62);
 
     // UI chrome eases in
     clapTimeline.to(
       [nav, side, scrolldown, navLive].filter(Boolean) as HTMLElement[],
-      { opacity: 1, y: 0, duration: 0.9, ease: "power3.out", stagger: 0.08 },
-      "-=0.5"
+      { opacity: 1, y: 0, duration: 1, ease: "power3.out", stagger: 0.09 },
+      0.95
     );
 
     // release the clapperboard overlay
-    clapTimeline.to(clapper, { autoAlpha: 0, duration: 0.4 }, "-=0.3");
+    clapTimeline.to(clapper, { autoAlpha: 0, duration: 0.5, ease: "power2.out" }, 1.15);
   };
 
   /* ---------- INTERACTION WIRING ---------- */

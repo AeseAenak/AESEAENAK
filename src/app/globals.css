@@ -489,6 +489,7 @@
   pointer-events: none;
   will-change: opacity;
   perspective: 900px;
+  transition: opacity 0.7s ease;
 }
 .c-clapper.is-active { opacity: 1; pointer-events: auto; cursor: pointer; }
 .c-clapper__board {
@@ -498,27 +499,31 @@
   border: 1px solid var(--ash);
   border-radius: 6px;
   box-shadow: 0 40px 90px rgba(0,0,0,0.8), 0 0 0 1px rgba(232,85,48,0.08);
+  transform: translateY(24px) scale(0.96);
+  opacity: 0;
   transform-origin: center;
   will-change: transform, opacity;
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.7s ease;
 }
-/* top hinged clapper stick */
+.c-clapper.is-active .c-clapper__board { transform: translateY(0) scale(1); opacity: 1; }
+/* top hinged clapper stick — clearly OPEN, gently floating */
 .c-clapper__top {
   position: relative;
   height: 74px;
   transform-origin: top center;
-  transform: translateY(-15px) perspective(700px) rotateX(-22deg);
-  animation: clap-idle 2.4s ease-in-out infinite;
+  transform: translateY(-16px) perspective(700px) rotateX(-26deg);
+  animation: clap-idle 3.2s ease-in-out infinite;
   z-index: 3;
   will-change: transform;
 }
 .c-clapper.is-clapped .c-clapper__top {
   animation: none;
   transform: translateY(0) perspective(700px) rotateX(0deg);
-  transition: transform 0.11s cubic-bezier(0.55, 0, 0.2, 1.5);
+  transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
 }
 @keyframes clap-idle {
-  0%, 100% { transform: translateY(-15px) perspective(700px) rotateX(-22deg); }
-  50% { transform: translateY(-20px) perspective(700px) rotateX(-27deg); }
+  0%, 100% { transform: translateY(-16px) perspective(700px) rotateX(-26deg); }
+  50% { transform: translateY(-21px) perspective(700px) rotateX(-26deg); }
 }
 .c-clapper__stick {
   position: absolute;
@@ -589,24 +594,25 @@
   box-shadow: 0 0 10px var(--gold);
   animation: clap-pulse 1.4s ease-in-out infinite;
 }
-.c-clapper.is-clapped .c-clapper__prompt { opacity: 0; transition: opacity 0.18s; }
+.c-clapper.is-clapped .c-clapper__prompt { opacity: 0; transition: opacity 0.3s ease; }
 @keyframes clap-pulse {
   0%, 100% { opacity: 1; transform: scale(1); }
   50% { opacity: 0.35; transform: scale(0.65); }
 }
-/* screen flash on clap */
+/* screen flash on clap — warm, soft bloom */
 .c-clapper__flash {
   position: fixed;
   inset: 0;
   z-index: 9001;
   pointer-events: none;
-  background: #fff;
+  background: radial-gradient(circle at 50% 42%, rgba(255, 244, 230, 0.98), rgba(255, 200, 160, 0.7) 35%, rgba(232, 85, 48, 0.25) 70%, transparent 90%);
   opacity: 0;
   will-change: opacity;
 }
 @media (prefers-reduced-motion: reduce) {
   .c-clapper__top { animation: none !important; transform: translateY(0) rotateX(0deg) !important; }
   .c-clapper__prompt i { animation: none; }
+  .c-clapper.is-clapped .c-clapper__top { transition: none; }
 }
 
 /* ============================================================
