@@ -177,3 +177,33 @@ Work Log:
 
 Stage Summary:
 - Curtain reveal restored and browser-verified: curtains present (opacity 1) during reveal, then opened & released (opacity 0), stage revealed (opacity 1), nav eased in (opacity 1). The teal velvet curtains parting with warm red-orange light rays is back as the signature opening.
+
+---
+Task ID: cinema-red-curtain-fix
+Agent: main (Z.ai Code)
+Task: Fix curtain not visible after countdown — make curtains RED and ensure they're clearly seen.
+
+Work Log:
+- Root cause: curtains were deep teal (#061419→#0A2530→#14505C) which blended into the dark teal background (#050A0C) — invisible. Also the timeline was ~16s long due to misaligned position parameters (progress bar "<2.0", beam yoyo 3.2s) pushing the curtain reveal too late.
+- Recolored curtains to rich RED velvet: panel folds #1A0408→#4A0A14→#7A1020→#9B1422→#7A1020→#4A0A14→#1A0408 (deep wine to bright velvet red). Valance matched. Scallop fringe #9B1422.
+- Fold shimmer retuned: warm gold sheen rgba(255,185,94) + bright red rgba(196,30,46) highlights on the velvet, making folds visible.
+- Light rays retuned to warm gold radial (rgba(255,200,130)→rgba(255,185,94)) so they glow against the red curtains.
+- Rewrote the loader timeline with clean ABSOLUTE positions (no relative offsets that compound):
+  - 0-1.4s: projector dot
+  - 1.4-5.4s: countdown 3-2-1
+  - 1.6-5.2s: progress bar (parallel)
+  - 5.2-6.2s: beam expands
+  - 5.4-5.9s: fade countdown
+  - 5.9-6.5s: fade loader → RED curtains revealed
+  - 6.2-7.0s: valance drops
+  - 6.6-7.8s: light rays glow
+  - 7.8-8.8s: HOLD (1s of closed red curtains clearly visible)
+  - 8.8-10.8s: curtains open (back.out bounce)
+  - 9.1-10.3s: stage fades in
+  - 10.0-11.0s: chrome eases in
+  - 10.2-11.4s: rays fade
+  - 11.4-11.8s: release curtains
+- Lint: 0/0. Browser: no errors.
+
+Stage Summary:
+- Verified at 7s: curtain opacity 1, left panel transform "none" (closed, xPercent 0), stage opacity 0 — red curtains clearly visible and closed. VLM confirmed: "red theater curtains that are closed, with warm light illuminating them, rich warm red tones with folds emphasized by lighting." At 11s: curtains opened (x=-640), released (opacity 0), hero revealed (opacity 1), nav eased in (opacity 1). Full sequence ~12s.
