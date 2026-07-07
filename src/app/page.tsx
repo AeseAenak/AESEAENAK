@@ -64,7 +64,7 @@ export default function Home() {
       <nav className="c-nav" data-nav>
         <div className="c-nav__left">
           <a href="#hero" className="c-nav__brand" data-cursor="link">
-            LUMI<span>È</span>RE
+            Ae se Ae<span>na</span>k
           </a>
           <span className="c-live" data-cursor="link" style={{ opacity: 0, willChange: "opacity" }} data-nav-live>Box Office Open</span>
         </div>
@@ -82,7 +82,7 @@ export default function Home() {
       <div className="c-progress" data-progress />
       <div className="c-side" data-side>
         <span className="c-side__line" />
-        Reel 01 · LUMIÈRE MMXXV
+        Reel 01 · Ae se Aenak 2025
       </div>
       <div className="c-scrolldown" data-scrolldown>
         Scroll to begin
@@ -97,16 +97,17 @@ export default function Home() {
             <span /><span /><span /><span />
           </div>
           <div className="c-hero__meta">
-            <span>EST. <b>MMXIII</b></span>
-            <span><b>XII</b>th Edition</span>
-            <span>Nov 14 — 16 · <b>MMXXV</b></span>
+            <span>EST. <b>2025</b></span>
+            <span><b>2</b>nd Edition</span>
+            <span>Coming Soon · <b>Dates TBA</b></span>
           </div>
           <div className="c-hero__reel3d" data-reel3d />
           <div className="c-hero__inner">
             <div className="c-hero__pre">Interschool Film Festival</div>
             <h1 className="c-hero__title" data-split="chars" data-hero-title>
-              LUMI<span className="accent">È</span>RE
+              Ae se Ae<span className="accent">na</span>k
             </h1>
+            <div className="c-hero__edition" data-hero-edition>2.0 this year</div>
             <p className="c-hero__sub" data-reveal-words>
               Every frame tells a story — and every story deserves its spotlight.
             </p>
@@ -139,7 +140,7 @@ export default function Home() {
           <div className="c-container">
             <div className="c-about">
               <p className="c-about__narration" data-reveal-words>
-                In the hush before the projector warms, a thousand young storytellers prepare to be seen. <em>LUMIÈRE</em> gathers the boldest student voices from across the nation — frames forged in classrooms, dreams projected onto silver. This is not a competition. It is a <em>premiere</em>.
+                In the hush before the projector warms, a thousand young storytellers prepare to be seen. <em>Ae se Aenak</em> gathers the boldest student voices from across the nation — frames forged in classrooms, dreams projected onto silver. This is not a competition. It is a <em>premiere</em>.
               </p>
               <div className="c-about__stats" data-stagger>
                 <div className="c-about__stat"><b>48</b><span>Participating Schools</span></div>
@@ -175,16 +176,13 @@ export default function Home() {
             <h2 className="c-section__title" data-split="lines" data-reveal>
               A festival, <em>frame by frame.</em>
             </h2>
-            <p className="c-section__sub">Twelve editions. One unbroken reel of student cinema — each year a new scene in a story still being written.</p>
+            <p className="c-section__sub">Two editions. An unbroken reel of student cinema — each year a new scene in a story still being written.</p>
           </div>
           <div className="c-timeline" data-timeline>
             <div className="c-timeline__line" />
             {[
-              { y: "MMXIII", t: "The First Light", d: "Twelve schools. One borrowed auditorium. A festival is born from a single reel and a lot of nerve.", f: "Scene 01" },
-              { y: "MMXVI", t: "Going National", d: "Entries arrive from eight cities. The selection committee watches through the night for the first time.", f: "Scene 04" },
-              { y: "MMXIX", t: "A Thousand Voices", d: "Submissions cross one thousand. A documentary wing opens. The festival finds its rhythm.", f: "Scene 07" },
-              { y: "MMXXII", t: "The Silver Reset", d: "We return to the theatre. Hybrid screenings begin. A new generation of filmmakers takes the frame.", f: "Scene 09" },
-              { y: "MMXXV", t: "Lumière XII", d: "Forty-eight schools. Nine awards. Three nights of cinema. The story continues — and you are in it.", f: "Scene 12" },
+              { y: "2025", t: "The First Light", d: "November 10–14, 2025. The festival is born — a single reel, a borrowed auditorium, and a lot of nerve. The first student voices find their spotlight.", f: "Edition 01" },
+              { y: "2.0", t: "Coming Soon", d: "The second edition is on its way. New voices, new frames, new stories waiting for their spotlight. Dates to be announced — stay tuned.", f: "Edition 02" },
             ].map((it) => (
               <div className="c-timeline__item" data-tl-item key={it.y}>
                 <div className="c-timeline__node" />
@@ -337,16 +335,16 @@ export default function Home() {
           </div>
           <div className="c-container">
             <div className="c-schedule__days" data-days>
-              {["Opening Night · Nov 14", "Main Screenings · Nov 15", "Awards Night · Nov 16"].map((d, i) => (
+              {["Opening Night · TBA", "Main Screenings · TBA", "Awards Night · TBA"].map((d, i) => (
                 <button className={`c-day ${i === 0 ? "is-active" : ""}`} data-day={i} data-cursor="link" key={d}>{d}</button>
               ))}
             </div>
             <div className="c-showtimes" data-showtimes>
               {[
-                { t: "18:00", m: "Doors", h: "Grand Foyer · Welcome Reel", tag: "Open" },
-                { t: "19:30", m: "Opening Film", h: "Main Hall · The Last Lantern", tag: "Premiere" },
-                { t: "21:15", m: "Q&A", h: "Stage · With A. Mehra", tag: "Talk" },
-                { t: "22:00", m: "Late Screening", h: "Annex · Monsoon Letters", tag: "Encore" },
+                { t: "TBA", m: "Doors", h: "Grand Foyer · Welcome Reel", tag: "Soon" },
+                { t: "TBA", m: "Opening Film", h: "Main Hall · To Be Announced", tag: "Soon" },
+                { t: "TBA", m: "Q&A", h: "Stage · With Filmmakers", tag: "Soon" },
+                { t: "TBA", m: "Late Screening", h: "Annex · To Be Announced", tag: "Soon" },
               ].map((s) => (
                 <div className="c-show" key={s.t + s.m}>
                   <div className="c-show__time">{s.t}<span>{s.m}</span></div>
@@ -354,7 +352,7 @@ export default function Home() {
                     <div className="c-show__title">{s.m}</div>
                     <div className="c-show__hall">{s.h}</div>
                   </div>
-                  <div className={`c-show__tag ${s.tag === "Open" ? "c-show__tag--live" : ""}`}>{s.tag}</div>
+                  <div className={`c-show__tag ${s.tag === "Soon" ? "c-show__tag--live" : ""}`}>{s.tag}</div>
                 </div>
               ))}
             </div>
@@ -393,7 +391,7 @@ export default function Home() {
                 </div>
                 <div className="c-venue__info">
                   <div><b>Capacity</b><span>640 Seats · Single Screen</span></div>
-                  <div><b>Built</b><span>1947 · Restored MMXXII</span></div>
+                  <div><b>Built</b><span>1947 · Restored 2022</span></div>
                 </div>
               </div>
             </div>
@@ -499,7 +497,7 @@ export default function Home() {
               <div className="c-ticket__perforation" />
               <div className="c-ticket__stub">
                 <div>
-                  <div className="c-ticket__seal">LUMIÈRE · MMXXV · ADMIT ONE</div>
+                  <div className="c-ticket__seal">Ae se Aenak · 2025 · ADMIT ONE</div>
                   <div className="c-ticket__name">Interschool Film Festival</div>
                 </div>
                 <div className="c-ticket__barcode" data-barcode />
@@ -551,7 +549,7 @@ export default function Home() {
       {/* ---------- FOOTER CREDITS ---------- */}
       <footer className="c-credits" data-credits>
         <div className="c-credits__marquee" data-marquee>
-          LUMIÈRE · EVERY FRAME TELLS A STORY · LUMIÈRE · EVERY FRAME TELLS A STORY ·&nbsp;
+          Ae se Aenak · Every frame tells a story · Ae se Aenak · Every frame tells a story ·&nbsp;
         </div>
         <div className="c-credits__roll" data-credits-roll>
           <div className="c-credits__track" data-credits-track>
@@ -567,7 +565,7 @@ export default function Home() {
             </div>
             <div className="c-credit-block">
               <h5>Programme Curation</h5>
-              <p>The LUMIÈRE Crew</p>
+              <p>The Ae se Aenak Crew</p>
             </div>
             <div className="c-credit-block">
               <h5>Sound &amp; Projection</h5>
@@ -584,8 +582,8 @@ export default function Home() {
           </div>
         </div>
         <div className="c-credits__bottom">
-          <div className="c-credits__brand">LUMI<span>È</span>RE</div>
-          <div className="c-credits__copy">© MMXXV · Interschool Film Festival</div>
+          <div className="c-credits__brand">Ae se Ae<span>na</span>k</div>
+          <div className="c-credits__copy">© 2025 · Interschool Film Festival</div>
           <div className="c-credits__social">
             <a href="#hero" data-cursor="link">Instagram</a>
             <a href="#hero" data-cursor="link">YouTube</a>

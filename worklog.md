@@ -207,3 +207,32 @@ Work Log:
 
 Stage Summary:
 - Verified at 7s: curtain opacity 1, left panel transform "none" (closed, xPercent 0), stage opacity 0 — red curtains clearly visible and closed. VLM confirmed: "red theater curtains that are closed, with warm light illuminating them, rich warm red tones with folds emphasized by lighting." At 11s: curtains opened (x=-640), released (opacity 0), hero revealed (opacity 1), nav eased in (opacity 1). Full sequence ~12s.
+
+---
+Task ID: cinema-aenak-rename
+Agent: main (Z.ai Code)
+Task: Rename "LUMIÈRE" to "Ae se Aenak" everywhere, add cursive "2.0 this year" to hero, reduce storyboard to 2 editions with normal numbers.
+
+Work Log:
+- Added Dancing Script Google font (--font-script) in layout.tsx for the cursive "2.0 this year" text.
+- Updated all metadata in layout.tsx: title, description, keywords, authors, openGraph — "LUMIÈRE" → "Ae se Aenak", "MMXXV" → "Edition 2.0".
+- Renamed "LUMIÈRE" → "Ae se Aenak" everywhere in page.tsx:
+  - Nav brand, side reel label, hero title, about narration, ticket seal, footer marquee, credits crew, footer brand.
+  - Accent span kept on "na" in "Ae se Ae[na]k" for the gold highlight + char animation.
+- Added cursive "2.0 this year" element (.c-hero__edition) below the hero title, styled with Dancing Script font, gold-bright color, text-shadow glow. Animated in runHeroIntro (fades/rises in after the title chars).
+- Reduced hero title font-size from clamp(3.6rem, 17vw, 16rem) to clamp(2.8rem, 13vw, 12rem) to accommodate the longer "Ae se Aenak" text.
+- Converted all Roman numerals to normal numbers:
+  - Hero meta: "EST. MMXIII" → "EST. 2025", "XIIth Edition" → "2nd Edition", "Nov 14 — 16 · MMXXV" → "Coming Soon · Dates TBA".
+  - Venue: "Restored MMXXII" → "Restored 2022".
+  - Copyright: "© MMXXV" → "© 2025".
+  - Side reel: "LUMIÈRE MMXXV" → "Ae se Aenak 2025".
+  - Ticket seal: "MMXXV" → "2025".
+- Reduced storyboard timeline from 5 editions to 2:
+  - Edition 01 (2025): "The First Light" — November 10–14, 2025. Festival born.
+  - Edition 02 (2.0): "Coming Soon" — second edition on its way, dates TBA.
+- Updated journey sub: "Twelve editions..." → "Two editions..."
+- Updated schedule to reflect undisclosed dates: day buttons "TBA", showtime entries all "TBA" with "Soon" tags (neon-green live modifier applied to "Soon").
+- Lint: 0/0. Browser: no errors, no console warnings.
+
+Stage Summary:
+- Verified: hero shows "Ae se Aenak" (orange) with cursive "2.0 this year" below it, nav brand "Ae se Aenak", meta "EST. 2025 / 2nd Edition / Coming Soon · Dates TBA". Timeline has exactly 2 editions (Edition 01: 2025 Nov 10-14, Edition 02: 2.0 Coming Soon) with normal numbers. Footer/marquee/credits/ticket all renamed. No Roman numerals remain. No LUMIÈRE references in content (only a CSS comment).
