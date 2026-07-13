@@ -236,3 +236,19 @@ Work Log:
 
 Stage Summary:
 - Verified: hero shows "Ae se Aenak" (orange) with cursive "2.0 this year" below it, nav brand "Ae se Aenak", meta "EST. 2025 / 2nd Edition / Coming Soon · Dates TBA". Timeline has exactly 2 editions (Edition 01: 2025 Nov 10-14, Edition 02: 2.0 Coming Soon) with normal numbers. Footer/marquee/credits/ticket all renamed. No Roman numerals remain. No LUMIÈRE references in content (only a CSS comment).
+
+---
+Task ID: cinema-remove-jury
+Agent: main (Z.ai Code)
+Task: Remove the Jury/Judges section so it doesn't break the website flow.
+
+Work Log:
+- Removed the entire "Meet the Jury" <section id="judges"> from page.tsx (heading, sub, judges grid with 4 portrait cards, all markup).
+- Flow preserved: Featured Films now flows directly into Schedule (verified next SECTION sibling after #films is #schedule). The section rhythm (cinematic section → section) stays uninterrupted.
+- Updated the footer credits roll so it no longer reveals jury members: "Festival Director / Anaya Bose" → "Festival Director / To Be Announced"; "Selection Committee / Devang Rao, Mei Lin, Yusuf Khan" → "Selection Committee / To Be Announced". Keeps the credits-roll motion intact without exposing the (yet-undecided) jury.
+- Cleaned the projector-brighten-on-hover selector in interactions.ts: removed ".c-judge" from the card list (no longer exists).
+- Left the .c-judges/.c-judge CSS in place as harmless dead code (no DOM references it) to avoid risky large CSS edits.
+- Lint: 0/0. Browser: no errors.
+
+Stage Summary:
+- Jury section fully removed; Films → Schedule flow verified (#films's next section sibling is #schedule). Credits updated to "To Be Announced" for Festival Director & Selection Committee. No judge references remain in page.tsx or the cinema engine.

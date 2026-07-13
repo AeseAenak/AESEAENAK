@@ -192,7 +192,7 @@ export function initInteractions(reducedMotion: boolean) {
   /* ---------- Projector light brightens on card hover ---------- */
   const beam = document.querySelector<HTMLElement>("[data-projector-beam]");
   if (beam && !reducedMotion) {
-    document.querySelectorAll<HTMLElement>("[data-poster], [data-film], .c-judge").forEach((card) => {
+    document.querySelectorAll<HTMLElement>("[data-poster], [data-film]").forEach((card) => {
       const enter = () => gsap.to(beam, { opacity: 1, duration: 0.6, ease: "power2.out" });
       const leave = () => gsap.to(beam, { opacity: 0.7, duration: 0.6, ease: "power2.out" });
       card.addEventListener("mouseenter", enter);

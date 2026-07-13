@@ -294,37 +294,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ---------- JUDGES ---------- */}
-        <section className="c-section" id="judges">
-          <div className="c-section__head">
-            <span className="c-kicker"><i />Cast &amp; Crew<i /></span>
-            <h2 className="c-section__title" data-split="lines" data-reveal>
-              Meet the <em>Jury</em>
-            </h2>
-            <p className="c-section__sub">Cinematographers, editors, and directors who have shaped the frames we love.</p>
-          </div>
-          <div className="c-container">
-            <div className="c-judges" data-judges>
-              {[
-                { r: "Jury President", n: "Anaya Bose", b: "Cinematographer · three national awards for lensing.", img: "/cinema/portrait-1.png" },
-                { r: "Fiction", n: "Devang Rao", b: "Editor · cut the decade's most quoted opening sequence.", img: "/cinema/portrait-2.png" },
-                { r: "Documentary", n: "Mei Lin", b: "Director · chronicler of vanishing coastlines.", img: "/cinema/portrait-3.png" },
-                { r: "Animation", n: "Yusuf Khan", b: "Animator · founder of an indie studio in the hills.", img: "/cinema/portrait-4.png" },
-              ].map((j) => (
-                <article className="c-judge" data-cursor="link" key={j.n}>
-                  <img className="c-judge__img" src={j.img} alt={j.n} loading="lazy" />
-                  <div className="c-judge__veil" />
-                  <div className="c-judge__info">
-                    <div className="c-judge__role">{j.r}</div>
-                    <div className="c-judge__name">{j.n}</div>
-                    <p className="c-judge__bio">{j.b}</p>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* ---------- SCHEDULE ---------- */}
         <section className="c-section" id="schedule">
           <div className="c-section__head">
@@ -555,13 +524,11 @@ export default function Home() {
           <div className="c-credits__track" data-credits-track>
             <div className="c-credit-block">
               <h5>Festival Director</h5>
-              <p>Anaya Bose</p>
+              <p>To Be Announced</p>
             </div>
             <div className="c-credit-block">
               <h5>Selection Committee</h5>
-              <p>Devang Rao</p>
-              <p>Mei Lin</p>
-              <p>Yusuf Khan</p>
+              <p>To Be Announced</p>
             </div>
             <div className="c-credit-block">
               <h5>Programme Curation</h5>
