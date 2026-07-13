@@ -181,7 +181,7 @@ export default function Home() {
           <div className="c-timeline" data-timeline>
             <div className="c-timeline__line" />
             {[
-              { y: "2025", t: "The First Light", d: "November 10–14, 2025. The festival is born — a single reel, a borrowed auditorium, and a lot of nerve. The first student voices find their spotlight.", f: "Edition 01" },
+              { y: "2025", t: "The First Light", d: "November 10–14, 2025. The festival begins — a single reel, a stage of our own, and hearts full of stories waiting to be told. The first student voices find their spotlight.", f: "Edition 01" },
               { y: "2.0", t: "Coming Soon", d: "The second edition is on its way. New voices, new frames, new stories waiting for their spotlight. Dates to be announced — stay tuned.", f: "Edition 02" },
             ].map((it) => (
               <div className="c-timeline__item" data-tl-item key={it.y}>
