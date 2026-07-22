@@ -252,3 +252,27 @@ Work Log:
 
 Stage Summary:
 - Jury section fully removed; Films → Schedule flow verified (#films's next section sibling is #schedule). Credits updated to "To Be Announced" for Festival Director & Selection Committee. No judge references remain in page.tsx or the cinema engine.
+
+---
+Task ID: cinema-brochure
+Agent: main (Z.ai Code)
+Task: Replace the "The lights dim" About section + fake stats table with an interactive brochure section using the uploaded PDF.
+
+Work Log:
+- Copied the uploaded PDF to public/brochure/ae-se-aenak-2.0-brochure.pdf.
+- Generated a thumbnail of the first page using pdftoppm (150 DPI), then optimized with sharp → brochure-thumb.jpg (1241×1755, 139KB, A4 portrait ratio).
+- Removed the entire About section (heading "The lights dim. The story begins.", narration paragraph, 2×2 stats grid with fake numbers 48/1200+/9/3) from page.tsx.
+- Added a new Brochure section (#about id kept so the nav "About" link still works): centered heading "Read the story so far.", subtitle, and a brochure card with:
+  - Thumbnail (the actual brochure cover), PDF badge, gradient veil, light-sweep shine on hover.
+  - Meta below: "Interschool Film Festival" label, "Ae se Aenak 2.0" title (with cursive "2.0"), "Click to open" hint with play icon.
+  - 3D tilt on cursor follow (gsap quickTo rotationX/Y), lift+rotate on hover.
+- Added a full-screen brochure viewer overlay (like the gallery lightbox): dark blurred backdrop, centered viewer with iframe loading the PDF, Download button (top-left, links to PDF with download attr), Close button (top-right, rotates on hover).
+  - Open transition: overlay fades in (0.5s), viewer scales up from 0.85 + translateY 20px (0.6s cubic-bezier ease-out-expo).
+  - Close: Close button, Escape key, or clicking the backdrop. iframe src cleared after 500ms to stop rendering.
+  - Body scroll locked while open.
+- Wired all interactions in interactions.ts: open on card click, close on X/Escape/backdrop, 3D tilt, cleanup on unmount.
+- Replaced the About CSS block (.c-about*) with Brochure CSS (.c-brochure*) in globals.css.
+- Lint: 0/0. Browser: no errors.
+
+Stage Summary:
+- About section fully replaced with an interactive brochure section. Verified: thumbnail shows the actual brochure cover (Ae se Aenak 2.0 in Devanagari), PDF badge, "Click to open" hint. Click opens a smooth full-screen PDF viewer with Download + Close buttons; Escape/backdrop closes it. Nav "About" link still works (section kept #about id). No fake numbers remain.

@@ -129,24 +129,34 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ---------- ABOUT ---------- */}
+        {/* ---------- BROCHURE ---------- */}
         <section className="c-section" id="about">
-          <div className="c-section__head">
-            <span className="c-kicker"><i />Opening Narration<i /></span>
+          <div className="c-section__head" style={{ textAlign: "center", alignItems: "center" }}>
+            <span className="c-kicker"><i />The Festival Brochure<i /></span>
             <h2 className="c-section__title" data-split="lines" data-reveal>
-              The lights dim. <em>The story begins.</em>
+              Read the <em>story so far.</em>
             </h2>
+            <p className="c-section__sub" style={{ margin: "0 auto" }}>
+              Everything about Ae se Aenak 2.0 — categories, rules, how to submit, and what to expect. Tap the brochure to open it.
+            </p>
           </div>
           <div className="c-container">
-            <div className="c-about">
-              <p className="c-about__narration" data-reveal-words>
-                In the hush before the projector warms, a thousand young storytellers prepare to be seen. <em>Ae se Aenak</em> gathers the boldest student voices from across the nation — frames forged in classrooms, dreams projected onto silver. This is not a competition. It is a <em>premiere</em>.
-              </p>
-              <div className="c-about__stats" data-stagger>
-                <div className="c-about__stat"><b>48</b><span>Participating Schools</span></div>
-                <div className="c-about__stat"><b>1,200+</b><span>Films Submitted</span></div>
-                <div className="c-about__stat"><b>9</b><span>Award Categories</span></div>
-                <div className="c-about__stat"><b>3</b><span>Nights of Cinema</span></div>
+            <div className="c-brochure" data-brochure data-cursor="link">
+              <div className="c-brochure__card" data-brochure-card>
+                <div className="c-brochure__thumb" data-brochure-thumb>
+                  <img src="/brochure/brochure-thumb.jpg" alt="Ae se Aenak 2.0 Interschool Brochure" loading="lazy" />
+                  <div className="c-brochure__veil" />
+                  <div className="c-brochure__shine" />
+                  <div className="c-brochure__badge">PDF</div>
+                </div>
+                <div className="c-brochure__meta">
+                  <div className="c-brochure__label">Interschool Film Festival</div>
+                  <div className="c-brochure__title">Ae se Aenak <em>2.0</em></div>
+                  <div className="c-brochure__hint">
+                    <span className="c-brochure__icon" />
+                    Click to open
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -462,7 +472,7 @@ export default function Home() {
             <p className="c-section__sub" style={{ margin: "0 auto" }}>Schools and guests — register your pass below. The stub is yours.</p>
           </div>
           <div className="c-container">
-            <form className="c-ticket" data-ticket data-cursor="ticket">
+            <form className="c-ticket" data-ticket data-cursor="ticket" autoComplete="on" noValidate>
               <div className="c-ticket__perforation" />
               <div className="c-ticket__stub">
                 <div>
@@ -475,17 +485,17 @@ export default function Home() {
                 <div className="c-ticket__row">
                   <div className="c-field">
                     <label>Full Name</label>
-                    <input type="text" placeholder="Your name" data-cursor="link" />
+                    <input type="text" name="name" placeholder="Your name" maxLength={80} required autoComplete="name" data-cursor="link" />
                   </div>
                   <div className="c-field">
                     <label>School / City</label>
-                    <input type="text" placeholder="School, City" data-cursor="link" />
+                    <input type="text" name="school" placeholder="School, City" maxLength={120} required autoComplete="organization" data-cursor="link" />
                   </div>
                 </div>
                 <div className="c-ticket__row">
                   <div className="c-field">
                     <label>Email</label>
-                    <input type="email" placeholder="you@school.edu" data-cursor="link" />
+                    <input type="email" name="email" placeholder="you@school.edu" maxLength={120} required pattern="^[^\s@]+@[^\s@]+\.[^\s@]+$" autoComplete="email" data-cursor="link" />
                   </div>
                   <div className="c-field">
                     <label>Role</label>
@@ -558,6 +568,20 @@ export default function Home() {
           </div>
         </div>
       </footer>
+
+      {/* ---------- BROCHURE VIEWER ---------- */}
+      <div className="c-brochure__overlay" data-brochure-overlay>
+        <div className="c-brochure__viewer" data-brochure-viewer>
+          <a className="c-brochure__download" href="/brochure/ae-se-aenak-2.0-brochure.pdf" download data-cursor="link">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            Download
+          </a>
+          <button className="c-brochure__close" data-brochure-close aria-label="Close brochure" data-cursor="link">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="1.5" /></svg>
+          </button>
+          <iframe data-brochure-iframe title="Ae se Aenak 2.0 Interschool Brochure" />
+        </div>
+      </div>
 
       {/* ---------- LIGHTBOX ---------- */}
       <div className="c-lightbox" data-lightbox>
