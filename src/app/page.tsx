@@ -141,20 +141,43 @@ export default function Home() {
             </p>
           </div>
           <div className="c-container">
-            <div className="c-brochure" data-brochure data-cursor="link">
-              <div className="c-brochure__card" data-brochure-card>
-                <div className="c-brochure__thumb" data-brochure-thumb>
-                  <img src="/brochure/brochure-thumb.jpg" alt="Ae se Aenak 2.0 Interschool Brochure" loading="lazy" />
-                  <div className="c-brochure__veil" />
-                  <div className="c-brochure__shine" />
-                  <div className="c-brochure__badge">PDF</div>
+            <div className="c-brochure__grid">
+              {/* INTERSCHOOL */}
+              <div className="c-brochure" data-brochure data-pdf="/brochure/ae-se-aenak-2.0-brochure.pdf" data-title="Interschool Brochure" data-cursor="link">
+                <div className="c-brochure__card" data-brochure-card>
+                  <div className="c-brochure__thumb" data-brochure-thumb>
+                    <img src="/brochure/brochure-thumb.jpg" alt="Ae se Aenak 2.0 Interschool Brochure" loading="lazy" />
+                    <div className="c-brochure__veil" />
+                    <div className="c-brochure__shine" />
+                    <div className="c-brochure__badge c-brochure__badge--inter">Inter</div>
+                  </div>
+                  <div className="c-brochure__meta">
+                    <div className="c-brochure__label">Between Schools</div>
+                    <div className="c-brochure__title">Interschool <em>Brochure</em></div>
+                    <div className="c-brochure__hint">
+                      <span className="c-brochure__icon" />
+                      Click to open
+                    </div>
+                  </div>
                 </div>
-                <div className="c-brochure__meta">
-                  <div className="c-brochure__label">Interschool Film Festival</div>
-                  <div className="c-brochure__title">Ae se Aenak <em>2.0</em></div>
-                  <div className="c-brochure__hint">
-                    <span className="c-brochure__icon" />
-                    Click to open
+              </div>
+
+              {/* INTRASCHOOL */}
+              <div className="c-brochure" data-brochure data-pdf="/brochure/ae-se-aenak-2.0-intraschool-brochure.pdf" data-title="Intraschool Brochure" data-cursor="link">
+                <div className="c-brochure__card" data-brochure-card>
+                  <div className="c-brochure__thumb" data-brochure-thumb>
+                    <img src="/brochure/brochure-thumb-intraschool.jpg" alt="Ae se Aenak 2.0 Intraschool Brochure" loading="lazy" />
+                    <div className="c-brochure__veil" />
+                    <div className="c-brochure__shine" />
+                    <div className="c-brochure__badge c-brochure__badge--intra">Intra</div>
+                  </div>
+                  <div className="c-brochure__meta">
+                    <div className="c-brochure__label">Within Your School</div>
+                    <div className="c-brochure__title">Intraschool <em>Brochure</em></div>
+                    <div className="c-brochure__hint">
+                      <span className="c-brochure__icon" />
+                      Click to open
+                    </div>
                   </div>
                 </div>
               </div>
@@ -572,14 +595,17 @@ export default function Home() {
       {/* ---------- BROCHURE VIEWER ---------- */}
       <div className="c-brochure__overlay" data-brochure-overlay>
         <div className="c-brochure__viewer" data-brochure-viewer>
-          <a className="c-brochure__download" href="/brochure/ae-se-aenak-2.0-brochure.pdf" download data-cursor="link">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            Download
-          </a>
-          <button className="c-brochure__close" data-brochure-close aria-label="Close brochure" data-cursor="link">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="1.5" /></svg>
-          </button>
-          <iframe data-brochure-iframe title="Ae se Aenak 2.0 Interschool Brochure" />
+          <div className="c-brochure__titlebar">
+            <a className="c-brochure__download" href="#" download data-cursor="link">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              Download
+            </a>
+            <span className="c-brochure__viewer-title" data-brochure-viewer-title>Brochure</span>
+            <button className="c-brochure__close" data-brochure-close aria-label="Close brochure" data-cursor="link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="1.5" /></svg>
+            </button>
+          </div>
+          <iframe data-brochure-iframe title="Ae se Aenak 2.0 Brochure" />
         </div>
       </div>
 

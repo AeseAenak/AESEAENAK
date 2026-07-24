@@ -276,3 +276,26 @@ Work Log:
 
 Stage Summary:
 - About section fully replaced with an interactive brochure section. Verified: thumbnail shows the actual brochure cover (Ae se Aenak 2.0 in Devanagari), PDF badge, "Click to open" hint. Click opens a smooth full-screen PDF viewer with Download + Close buttons; Escape/backdrop closes it. Nav "About" link still works (section kept #about id). No fake numbers remain.
+
+---
+Task ID: cinema-intraschool-brochure
+Agent: main (Z.ai Code)
+Task: Add intra-school brochure alongside the inter-school one — two side-by-side thumbnails, clearly distinguishable.
+
+Work Log:
+- Copied the uploaded intra-school PDF to public/brochure/ae-se-aenak-2.0-intraschool-brochure.pdf.
+- Generated a thumbnail of its first page (pdftoppm 150 DPI) → optimized with sharp to brochure-thumb-intraschool.jpg (139KB, A4 portrait).
+- Restructured the brochure section markup into a 2-card grid (c-brochure__grid):
+  - INTERSCHOOL card: thumbnail, "Inter" badge (orange-gold), label "Between Schools", title "Interschool Brochure".
+  - INTRASCHOOL card: thumbnail, "Intra" badge (neon green), label "Within Your School", title "Intraschool Brochure".
+  - Each card carries data-pdf and data-title attributes so the viewer knows which PDF to load.
+- Updated CSS: added .c-brochure__grid (2-column on ≥720px, stacks on mobile), distinct badge colors (.c-brochure__badge--inter = var(--gold) orange-gold; .c-brochure__badge--intra = var(--neon) green), cards sized to 300px for the side-by-side fit.
+- Rewrote the brochure interaction in interactions.ts to support multiple brochures:
+  - querySelectorAll('[data-brochure]'), each click reads its data-pdf + data-title.
+  - openBrochure(pdf, title) sets iframe src, download href, and viewer title dynamically.
+  - 3D tilt now applied to each [data-brochure-card] individually.
+- Restructured the viewer overlay with a title bar: Download button (left), dynamic title (center), Close button (right) in a flex header; iframe fills the remaining space. Updated CSS accordingly (.c-brochure__titlebar, .c-brochure__viewer-title).
+- Lint: 0/0. Browser: no errors.
+
+Stage Summary:
+- Verified: two brochures render side by side, clearly distinguishable by badge color (orange "INTER" vs green "INTRA") and labels ("Between Schools" vs "Within Your School"). Clicking each opens the correct PDF in the viewer with the correct title and download link. Both interschool + intraschool PDFs functional.

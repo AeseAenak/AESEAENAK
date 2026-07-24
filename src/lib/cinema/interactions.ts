@@ -201,28 +201,36 @@ export function initInteractions(reducedMotion: boolean) {
     });
   }
 
-  /* ---------- Brochure open / close ---------- */
-  const brochure = document.querySelector<HTMLElement>("[data-brochure]");
-  const brochureCard = document.querySelector<HTMLElement>("[data-brochure-card]");
+  /* ---------- Brochure open / close (supports multiple brochures) ---------- */
+  const brochures = document.querySelectorAll<HTMLElement>("[data-brochure]");
   const brochureOverlay = document.querySelector<HTMLElement>("[data-brochure-overlay]");
   const brochureIframe = document.querySelector<HTMLIFrameElement>("[data-brochure-iframe]");
   const brochureClose = document.querySelector<HTMLElement>("[data-brochure-close]");
-  const BROCHURE_PDF = "/brochure/ae-se-aenak-2.0-brochure.pdf";
+  const brochureDownload = document.querySelector<HTMLAnchorElement>(".c-brochure__download");
+  const brochureViewerTitle = document.querySelector<HTMLElement>("[data-brochure-viewer-title]");
 
-  if (brochure && brochureOverlay && brochureIframe) {
-    const openBrochure = () => {
-      brochureIframe.src = BROCHURE_PDF;
+  if (brochures.length && brochureOverlay && brochureIframe) {
+    const openBrochure = (pdf: string, title: string) => {
+      brochureIframe.src = pdf;
+      if (brochureDownload) brochureDownload.href = pdf;
+      if (brochureViewerTitle) brochureViewerTitle.textContent = title;
       brochureOverlay.classList.add("is-open");
       document.documentElement.style.overflow = "hidden";
     };
     const closeBrochure = () => {
       brochureOverlay.classList.remove("is-open");
       document.documentElement.style.overflow = "";
-      // clear src after the transition to stop the PDF rendering
       setTimeout(() => { if (!brochureOverlay.classList.contains("is-open")) brochureIframe.src = ""; }, 500);
     };
 
-    brochure.addEventListener("click", openBrochure);
+    brochures.forEach((b) => {
+      const pdf = b.getAttribute("data-pdf") || "";
+      const title = b.getAttribute("data-title") || "Brochure";
+      const handler = () => openBrochure(pdf, title);
+      b.addEventListener("click", handler);
+      cleanups.push(() => b.removeEventListener("click", handler));
+    });
+
     brochureClose?.addEventListener("click", closeBrochure);
     brochureOverlay.addEventListener("click", (e) => {
       if (e.target === brochureOverlay || (e.target as HTMLElement).closest("[data-brochure-close]")) closeBrochure();
@@ -232,25 +240,26 @@ export function initInteractions(reducedMotion: boolean) {
     };
     window.addEventListener("keydown", onBrochureKey);
 
-    // subtle 3D tilt on the card following the cursor
-    if (brochureCard && !reducedMotion) {
-      const rotX = gsap.quickTo(brochureCard, "rotationX", { duration: 0.6, ease: "power3.out" });
-      const rotY = gsap.quickTo(brochureCard, "rotationY", { duration: 0.6, ease: "power3.out" });
-      const onMove = (e: MouseEvent) => {
-        const r = brochureCard.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width - 0.5;
-        const py = (e.clientY - r.top) / r.height - 0.5;
-        rotX(-py * 8);
-        rotY(px * 10);
-      };
-      const onLeave = () => { rotX(0); rotY(0); };
-      brochureCard.addEventListener("mousemove", onMove);
-      brochureCard.addEventListener("mouseleave", onLeave);
-      cleanups.push(() => { brochureCard.removeEventListener("mousemove", onMove); brochureCard.removeEventListener("mouseleave", onLeave); });
+    // subtle 3D tilt on each card following the cursor
+    if (!reducedMotion) {
+      document.querySelectorAll<HTMLElement>("[data-brochure-card]").forEach((card) => {
+        const rotX = gsap.quickTo(card, "rotationX", { duration: 0.6, ease: "power3.out" });
+        const rotY = gsap.quickTo(card, "rotationY", { duration: 0.6, ease: "power3.out" });
+        const onMove = (e: MouseEvent) => {
+          const r = card.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width - 0.5;
+          const py = (e.clientY - r.top) / r.height - 0.5;
+          rotX(-py * 8);
+          rotY(px * 10);
+        };
+        const onLeave = () => { rotX(0); rotY(0); };
+        card.addEventListener("mousemove", onMove);
+        card.addEventListener("mouseleave", onLeave);
+        cleanups.push(() => { card.removeEventListener("mousemove", onMove); card.removeEventListener("mouseleave", onLeave); });
+      });
     }
 
     cleanups.push(() => {
-      brochure.removeEventListener("click", openBrochure);
       brochureClose?.removeEventListener("click", closeBrochure);
       brochureOverlay.removeEventListener("click", closeBrochure as EventListener);
       window.removeEventListener("keydown", onBrochureKey);
