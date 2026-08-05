@@ -76,7 +76,15 @@ export default function Home() {
           <a href="#schedule" data-cursor="link">Schedule</a>
           <a href="#gallery" data-cursor="link">Gallery</a>
         </div>
-        <a href="#register" className="c-nav__cta" data-cursor="link">Get Pass</a>
+        <a href="#register" className="c-nav__cta" data-cursor="link">
+          <span className="c-nav__cta-lock" aria-hidden="true">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none">
+              <rect x="5" y="11" width="14" height="9" rx="1.5" stroke="currentColor" strokeWidth="2.4" />
+              <path d="M8 11V8a4 4 0 1 1 8 0v3" stroke="currentColor" strokeWidth="2.4" />
+            </svg>
+          </span>
+          Get Pass
+        </a>
       </nav>
 
       <div className="c-progress" data-progress />
@@ -427,55 +435,70 @@ export default function Home() {
             <p className="c-section__sub" style={{ margin: "0 auto" }}>Schools and guests — register your pass below. The stub is yours.</p>
           </div>
           <div className="c-container">
-            <form className="c-ticket" data-ticket data-cursor="ticket" autoComplete="on" noValidate>
-              <div className="c-ticket__perforation" />
-              <div className="c-ticket__stub">
-                <div>
-                  <div className="c-ticket__seal">Ae se Aenak · 2025 · ADMIT ONE</div>
-                  <div className="c-ticket__name">Interschool Film Festival</div>
+            <div className="c-ticket__cage" data-ticket-cage>
+              <form className="c-ticket" data-ticket data-cursor="ticket" autoComplete="on" noValidate>
+                <div className="c-ticket__perforation" />
+                <div className="c-ticket__stub">
+                  <div>
+                    <div className="c-ticket__seal">Ae se Aenak · 2025 · ADMIT ONE</div>
+                    <div className="c-ticket__name">Interschool Film Festival</div>
+                  </div>
+                  <div className="c-ticket__barcode" data-barcode />
                 </div>
-                <div className="c-ticket__barcode" data-barcode />
+                <div className="c-ticket__body">
+                  <div className="c-ticket__row">
+                    <div className="c-field">
+                      <label>Full Name</label>
+                      <input type="text" name="name" placeholder="Your name" maxLength={80} required autoComplete="name" data-cursor="link" disabled />
+                    </div>
+                    <div className="c-field">
+                      <label>School / City</label>
+                      <input type="text" name="school" placeholder="School, City" maxLength={120} required autoComplete="organization" data-cursor="link" disabled />
+                    </div>
+                  </div>
+                  <div className="c-ticket__row">
+                    <div className="c-field">
+                      <label>Email</label>
+                      <input type="email" name="email" placeholder="you@school.edu" maxLength={120} required pattern="^[^\s@]+@[^\s@]+\.[^\s@]+$" autoComplete="email" data-cursor="link" disabled />
+                    </div>
+                    <div className="c-field">
+                      <label>Role</label>
+                      <select data-cursor="link" disabled>
+                        <option>Student Filmmaker</option>
+                        <option>Faculty Mentor</option>
+                        <option>Guest Attendee</option>
+                        <option>Press</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div className="c-field">
+                    <label>Select your pass</label>
+                    <div className="c-passes" data-passes>
+                      {["Day Pass", "3-Day Pass", "Awards Night", "All Access"].map((p, i) => (
+                        <button type="button" className={`c-pass ${i === 1 ? "is-active" : ""}`} data-pass={p} data-cursor="link" key={p} disabled>{p}</button>
+                      ))}
+                    </div>
+                  </div>
+                  <button type="submit" className="c-btn c-btn--primary" data-ripple data-cursor="ticket" style={{ justifySelf: "start", marginTop: "0.6rem" }} disabled>
+                    <span className="c-btn__fill" />
+                    Issue My Ticket
+                  </button>
+                </div>
+              </form>
+              {/* Lock overlay — removed when tickets go on sale */}
+              <div className="c-ticket__lock" aria-hidden="true">
+                <div className="c-ticket__lock-glow" />
+                <div className="c-ticket__lock-badge">
+                  <svg width="34" height="34" viewBox="0 0 24 24" fill="none">
+                    <rect x="5" y="11" width="14" height="9" rx="1.5" stroke="currentColor" strokeWidth="1.6" />
+                    <path d="M8 11V8a4 4 0 1 1 8 0v3" stroke="currentColor" strokeWidth="1.6" />
+                    <circle cx="12" cy="15.5" r="1.3" fill="currentColor" />
+                  </svg>
+                </div>
+                <div className="c-ticket__lock-text">Tickets On Sale Soon</div>
+                <div className="c-ticket__lock-sub">We&rsquo;re getting the box office ready. Check back shortly.</div>
               </div>
-              <div className="c-ticket__body">
-                <div className="c-ticket__row">
-                  <div className="c-field">
-                    <label>Full Name</label>
-                    <input type="text" name="name" placeholder="Your name" maxLength={80} required autoComplete="name" data-cursor="link" />
-                  </div>
-                  <div className="c-field">
-                    <label>School / City</label>
-                    <input type="text" name="school" placeholder="School, City" maxLength={120} required autoComplete="organization" data-cursor="link" />
-                  </div>
-                </div>
-                <div className="c-ticket__row">
-                  <div className="c-field">
-                    <label>Email</label>
-                    <input type="email" name="email" placeholder="you@school.edu" maxLength={120} required pattern="^[^\s@]+@[^\s@]+\.[^\s@]+$" autoComplete="email" data-cursor="link" />
-                  </div>
-                  <div className="c-field">
-                    <label>Role</label>
-                    <select data-cursor="link">
-                      <option>Student Filmmaker</option>
-                      <option>Faculty Mentor</option>
-                      <option>Guest Attendee</option>
-                      <option>Press</option>
-                    </select>
-                  </div>
-                </div>
-                <div className="c-field">
-                  <label>Select your pass</label>
-                  <div className="c-passes" data-passes>
-                    {["Day Pass", "3-Day Pass", "Awards Night", "All Access"].map((p, i) => (
-                      <button type="button" className={`c-pass ${i === 1 ? "is-active" : ""}`} data-pass={p} data-cursor="link" key={p}>{p}</button>
-                    ))}
-                  </div>
-                </div>
-                <button type="submit" className="c-btn c-btn--primary" data-ripple data-cursor="ticket" style={{ justifySelf: "start", marginTop: "0.6rem" }}>
-                  <span className="c-btn__fill" />
-                  Issue My Ticket
-                </button>
-              </div>
-            </form>
+            </div>
           </div>
         </section>
       </main>

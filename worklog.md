@@ -315,3 +315,25 @@ Work Log:
 
 Stage Summary:
 - Venue and Sponsors sections fully removed. Flow verified: Schedule → Gallery → Register. No venue/sponsor references remain in page.tsx or interactions.ts. Section count dropped from 11 to 9.
+
+---
+Task ID: cinema-ticket-lock
+Agent: main (Z.ai Code)
+Task: Add a cage + lock over the "Claim your ticket" section and a small lock over the "Get Pass" nav button — "Tickets On Sale Soon" message. Keep all existing form/logic intact underneath.
+
+Work Log:
+- Wrapped the existing <form className="c-ticket"> in a new .c-ticket__cage wrapper; the form, fields, barcode, passes, and submit button remain completely unchanged.
+- Added disabled attributes to all form controls (4 inputs, 1 select, 4 pass buttons, 1 submit) so they're non-interactive while locked. Removing the lock later re-enables them.
+- Added a .c-ticket__lock overlay on top of the cage: absolute, full-cover, semi-transparent dark gradient + backdrop blur. Contains:
+  - .c-ticket__lock-glow: breathing radial red-orange glow behind the badge.
+  - .c-ticket__lock-badge: circular padlock icon (SVG) with red-orange border + glow, occasional "rattle" shake animation.
+  - "Tickets On Sale Soon" title (Playfair display serif).
+  - "We're getting the box office ready. Check back shortly." subtitle (mono uppercase).
+- The form behind the overlay is dimmed (brightness 0.6) + blurred (2.5px) + desaturated + pointer-events:none so it's clearly visible but inaccessible.
+- Added a small padlock icon (.c-nav__cta-lock) before the "Get Pass" nav CTA text.
+- All animations respect prefers-reduced-motion.
+- Designed for easy removal: to unlock, remove the .c-ticket__cage wrapper / .c-ticket__lock overlay and the disabled attributes — the form logic (tear animation, barcode, passes) is untouched and ready for backend wiring.
+- Lint: 0/0. Browser: no errors.
+
+Stage Summary:
+- Verified: registration section shows a locked cage — padlock badge, "Tickets On Sale Soon", subtitle, blurred/dimmed form behind. Nav "Get Pass" has a small lock icon. All 9 form controls disabled. No errors. Lock is purely a visual/interaction restriction; underlying form + animation logic intact for later backend integration.
