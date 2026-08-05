@@ -500,14 +500,6 @@ export default function Home() {
               <p>The Ae se Aenak Crew</p>
             </div>
             <div className="c-credit-block">
-              <h5>Sound &amp; Projection</h5>
-              <p>The Grand Theatre · 1947</p>
-            </div>
-            <div className="c-credit-block">
-              <h5>Participating Schools</h5>
-              <p>48 institutions · 12 cities</p>
-            </div>
-            <div className="c-credit-block">
               <h5>Special Thanks</h5>
               <p>To every student who pressed record.</p>
             </div>
