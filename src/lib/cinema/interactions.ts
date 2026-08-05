@@ -100,40 +100,6 @@ export function initInteractions(reducedMotion: boolean) {
     });
   });
 
-  /* ---------- Seating grid ---------- */
-  const seats = document.querySelector<HTMLElement>("[data-seats]");
-  if (seats && !seats.dataset.built) {
-    seats.dataset.built = "1";
-    const rows = ["A", "B", "C", "D", "E", "F", "G", "H"];
-    const cols = 14;
-    const occupied = new Set(["A3", "A4", "B7", "C10", "D2", "D3", "E8", "F11", "F12", "G5", "H9", "H10"]);
-    rows.forEach((row) => {
-      const rowEl = document.createElement("div");
-      rowEl.className = "c-seatrow";
-      const label = document.createElement("span");
-      label.textContent = row;
-      label.style.cssText = "font-family:var(--font-mono);font-size:.55rem;color:var(--stone);width:14px;text-align:center;align-self:center;";
-      rowEl.appendChild(label);
-      for (let c = 1; c <= cols; c++) {
-        const seat = document.createElement("button");
-        seat.className = "c-seat";
-        seat.type = "button";
-        seat.setAttribute("aria-label", `Seat ${row}${c}`);
-        seat.dataset.cursor = "link";
-        const id = `${row}${c}`;
-        if (occupied.has(id)) seat.classList.add("is-occupied");
-        seat.addEventListener("click", () => {
-          if (seat.classList.contains("is-occupied")) return;
-          seat.classList.toggle("is-selected");
-        });
-        rowEl.appendChild(seat);
-      }
-      const label2 = label.cloneNode(true) as HTMLSpanElement;
-      rowEl.appendChild(label2);
-      seats.appendChild(rowEl);
-    });
-  }
-
   /* ---------- Registration passes ---------- */
   document.querySelectorAll<HTMLElement>("[data-pass]").forEach((p) => {
     p.addEventListener("click", () => {

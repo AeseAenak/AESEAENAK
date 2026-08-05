@@ -299,3 +299,19 @@ Work Log:
 
 Stage Summary:
 - Verified: two brochures render side by side, clearly distinguishable by badge color (orange "INTER" vs green "INTRA") and labels ("Between Schools" vs "Within Your School"). Clicking each opens the correct PDF in the viewer with the correct title and download link. Both interschool + intraschool PDFs functional.
+
+---
+Task ID: cinema-remove-venue-sponsors
+Agent: main (Z.ai Code)
+Task: Remove the "Choose your seat" (Venue) and "Our Patrons" (Sponsors) sections.
+
+Work Log:
+- Removed the entire Venue <section id="venue"> from page.tsx (heading "Choose your seat", seat-selection grid, legend, venue info, animated map with pulsing pin).
+- Removed the entire Sponsors <section id="sponsors"> from page.tsx (heading "Our Patrons", 8-card sponsor grid with fake names/tiers).
+- Flow preserved: Schedule → Gallery → Register (verified next SECTION siblings: #schedule's next is #gallery, #gallery's next is #register). Section rhythm stays uninterrupted.
+- Cleaned up the seating-grid generation code in interactions.ts (the data-seats / c-seat / is-occupied logic) since those elements no longer exist.
+- Left the .c-venue* / .c-sponsor* CSS as harmless dead code (no DOM references it) to avoid risky large CSS edits.
+- Lint: 0/0. Browser: no errors.
+
+Stage Summary:
+- Venue and Sponsors sections fully removed. Flow verified: Schedule → Gallery → Register. No venue/sponsor references remain in page.tsx or interactions.ts. Section count dropped from 11 to 9.

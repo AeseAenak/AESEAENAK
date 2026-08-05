@@ -361,45 +361,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ---------- VENUE ---------- */}
-        <section className="c-section" id="venue">
-          <div className="c-section__head">
-            <span className="c-kicker"><i />The Venue<i /></span>
-            <h2 className="c-section__title" data-split="lines" data-reveal>
-              Choose your <em>seat.</em>
-            </h2>
-            <p className="c-section__sub">The Grand Theatre — a 640-seat single screen built in 1947. Tap a seat to claim it.</p>
-          </div>
-          <div className="c-container">
-            <div className="c-venue">
-              <div data-seating>
-                <div className="c-screen" />
-                <div className="c-seats" data-seats />
-                <div className="c-venue__legend">
-                  <span><i style={{ background: "var(--smoke)" }} />Available</span>
-                  <span><i style={{ background: "var(--gold)" }} />Selected</span>
-                  <span><i style={{ background: "var(--ink)" }} />Taken</span>
-                </div>
-                <div className="c-venue__info">
-                  <div><b>Address</b><span>47 Heritage Lane · Old Town</span></div>
-                  <div><b>Doors</b><span>90 minutes before first show</span></div>
-                </div>
-              </div>
-              <div>
-                <div className="c-map" data-cursor="link">
-                  <div className="c-map__grid" />
-                  <div className="c-map__pin" />
-                  <div className="c-map__label">The Grand Theatre<span>47 Heritage Lane</span></div>
-                </div>
-                <div className="c-venue__info">
-                  <div><b>Capacity</b><span>640 Seats · Single Screen</span></div>
-                  <div><b>Built</b><span>1947 · Restored 2022</span></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
         {/* ---------- GALLERY ---------- */}
         <section className="c-section" id="gallery">
           <div className="c-section__head">
@@ -452,35 +413,6 @@ export default function Home() {
                   ))}
                 </div>
               </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ---------- SPONSORS ---------- */}
-        <section className="c-section" id="sponsors">
-          <div className="c-section__head" style={{ textAlign: "center", alignItems: "center" }}>
-            <span className="c-kicker"><i />With Gratitude<i /></span>
-            <h2 className="c-section__title" data-split="lines" data-reveal>
-              Our <em>Patrons</em>
-            </h2>
-          </div>
-          <div className="c-container">
-            <div className="c-sponsors" data-stagger>
-              {[
-                { n: "AURORA STUDIOS", t: "Presenting" },
-                { n: "MERIDIAN PICTURES", t: "Platinum" },
-                { n: "NOIR LABS", t: "Gold" },
-                { n: "KINETOSCOPE", t: "Gold" },
-                { n: "SILVERTONE", t: "Silver" },
-                { n: "FRAME & CO.", t: "Silver" },
-                { n: "PROJECTOR 47", t: "Partner" },
-                { n: "OLD TOWN ARTS", t: "Partner" },
-              ].map((s) => (
-                <div className="c-sponsor" key={s.n}>
-                  <div className="c-sponsor__name">{s.n}</div>
-                  <div className="c-sponsor__tier">{s.t}</div>
-                </div>
-              ))}
             </div>
           </div>
         </section>
