@@ -116,7 +116,6 @@ export default function Home() {
             <p className="c-hero__sub" data-reveal-words>
               Every frame tells a story — and every story deserves its spotlight.
             </p>
-            <p className="c-hero__tag">Multi-City · National · Student Cinema</p>
             <div className="c-hero__cta">
               <a href="#about" className="c-btn c-btn--primary" data-ripple data-cursor="link">
                 <span className="c-btn__fill" />

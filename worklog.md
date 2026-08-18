@@ -371,3 +371,17 @@ Work Log:
 
 Stage Summary:
 - All TBA/Coming Soon date references replaced with official festival dates (Nov 16-21, 2026). No TBA references remain in page.tsx or layout.tsx.
+
+---
+Task ID: cinema-remove-tag
+Agent: main (Z.ai Code)
+Task: Remove the "Multi-City · National · Student Cinema" hero tag line.
+
+Work Log:
+- Removed the <p className="c-hero__tag">Multi-City · National · Student Cinema</p> element from page.tsx.
+- Cleaned up the tag reference in runHeroIntro (scroll.ts): removed the tag querySelector, removed it from the reduced-motion gsap.set array, and removed the tl.from(tag, ...) animation tween.
+- Left the .c-hero__tag CSS as harmless dead code (no element references it).
+- Lint: 0/0.
+
+Stage Summary:
+- Hero tag line removed. Hero now reads: title "Ae se Aenak" → "2.0 this year" → tagline → CTA. The hero intro animation flows directly from subtitle to CTA buttons.

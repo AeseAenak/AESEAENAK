@@ -211,13 +211,12 @@ export function runHeroIntro(reducedMotion: boolean) {
   const title = document.querySelector<HTMLElement>("[data-hero-title]");
   const edition = document.querySelector<HTMLElement>("[data-hero-edition]");
   const sub = document.querySelector<HTMLElement>(".c-hero__sub");
-  const tag = document.querySelector<HTMLElement>(".c-hero__tag");
   const pre = document.querySelector<HTMLElement>(".c-hero__pre");
   const cta = document.querySelector<HTMLElement>(".c-hero__cta");
   const meta = document.querySelector<HTMLElement>(".c-hero__meta");
 
   if (reducedMotion) {
-    gsap.set([pre, title, sub, tag, cta, meta, edition], { opacity: 1, y: 0, clearProps: "all" });
+    gsap.set([pre, title, sub, cta, meta, edition], { opacity: 1, y: 0, clearProps: "all" });
     return;
   }
 
@@ -259,6 +258,5 @@ export function runHeroIntro(reducedMotion: boolean) {
   tl.from(meta, { opacity: 0, duration: 1, ease: "power2.out" }, 0.3);
   tl.from(edition, { opacity: 0, y: 16, duration: 0.9, ease: "power3.out" }, "-=0.6");
   tl.from(sub, { opacity: 0, y: 20, duration: 0.9, ease: "power3.out" }, "-=0.5");
-  tl.from(tag, { opacity: 0, y: 10, duration: 0.7, ease: "power3.out" }, "-=0.5");
   tl.from(cta?.children || [], { opacity: 0, y: 24, duration: 0.7, ease: "power3.out", stagger: 0.1 }, "-=0.4");
 }
