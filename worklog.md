@@ -357,3 +357,17 @@ Work Log:
 
 Stage Summary:
 - Verified: 4 sections removed (categories/films/schedule/gallery all return false). Remaining section IDs: hero, about, projector-section, journey, register. Hero CTA has only "Enter Festival". Nav links: About, Journey, Tickets. Clean deployment-ready flow.
+
+---
+Task ID: cinema-dates-final
+Agent: main (Z.ai Code)
+Task: Replace all "Dates TBA"/"Coming Soon"/"to be announced" with official festival dates: Nov 16-21, 2026.
+
+Work Log:
+- Hero meta: "Coming Soon · Dates TBA" → "Nov 16 — 21 · 2026".
+- Timeline Edition 02: title "Coming Soon" → "Ae se Aenak 2.0"; description changed from "Dates to be announced — stay tuned" → "November 16–21, 2026. The second edition arrives — new voices, new frames, new stories waiting for their spotlight. Six days of student cinema."
+- (Schedule section was already removed in the deploy cut, so no showtime TBA entries remained.)
+- Lint: 0/0. Browser: verified hero meta + timeline show the official dates.
+
+Stage Summary:
+- All TBA/Coming Soon date references replaced with official festival dates (Nov 16-21, 2026). No TBA references remain in page.tsx or layout.tsx.

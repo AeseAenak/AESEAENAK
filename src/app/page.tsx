@@ -104,7 +104,7 @@ export default function Home() {
           <div className="c-hero__meta">
             <span>EST. <b>2025</b></span>
             <span><b>2</b>nd Edition</span>
-            <span>Coming Soon · <b>Dates TBA</b></span>
+            <span>Nov 16 — 21 · <b>2026</b></span>
           </div>
           <div className="c-hero__reel3d" data-reel3d />
           <div className="c-hero__inner">
@@ -212,7 +212,7 @@ export default function Home() {
             <div className="c-timeline__line" />
             {[
               { y: "2025", t: "The First Light", d: "November 10–14, 2025. The festival begins — a single reel, a stage of our own, and hearts full of stories waiting to be told. The first student voices find their spotlight.", f: "Edition 01" },
-              { y: "2.0", t: "Coming Soon", d: "The second edition is on its way. New voices, new frames, new stories waiting for their spotlight. Dates to be announced — stay tuned.", f: "Edition 02" },
+              { y: "2.0", t: "Ae se Aenak 2.0", d: "November 16–21, 2026. The second edition arrives — new voices, new frames, new stories waiting for their spotlight. Six days of student cinema.", f: "Edition 02" },
             ].map((it) => (
               <div className="c-timeline__item" data-tl-item key={it.y}>
                 <div className="c-timeline__node" />
