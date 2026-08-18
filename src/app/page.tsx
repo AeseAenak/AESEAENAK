@@ -71,10 +71,7 @@ export default function Home() {
         <div className="c-nav__links">
           <a href="#about" data-cursor="link">About</a>
           <a href="#journey" data-cursor="link">Journey</a>
-          <a href="#categories" data-cursor="link">Awards</a>
-          <a href="#films" data-cursor="link">Films</a>
-          <a href="#schedule" data-cursor="link">Schedule</a>
-          <a href="#gallery" data-cursor="link">Gallery</a>
+          <a href="#register" data-cursor="link">Tickets</a>
         </div>
         <a href="#register" className="c-nav__cta" data-cursor="link">
           <span className="c-nav__cta-lock" aria-hidden="true">
@@ -124,14 +121,6 @@ export default function Home() {
               <a href="#about" className="c-btn c-btn--primary" data-ripple data-cursor="link">
                 <span className="c-btn__fill" />
                 Enter Festival
-              </a>
-              <a href="#films" className="c-btn c-btn--ghost" data-ripple data-cursor="play">
-                <span className="c-btn__fill" />
-                Watch Trailer
-              </a>
-              <a href="#register" className="c-btn c-btn--ghost" data-ripple data-cursor="ticket">
-                <span className="c-btn__fill" />
-                Register
               </a>
             </div>
           </div>
@@ -237,191 +226,6 @@ export default function Home() {
                 </div>
               </div>
             ))}
-          </div>
-        </section>
-
-        {/* ---------- CATEGORIES ---------- */}
-        <section className="c-section" id="categories">
-          <div className="c-section__head">
-            <span className="c-kicker"><i />The Awards<i /></span>
-            <h2 className="c-section__title" data-split="lines" data-reveal>
-              Nine categories. <em>One spotlight.</em>
-            </h2>
-            <p className="c-section__sub">Each poster is a doorway. Hover to enter — tilt to feel the weight of the frame.</p>
-          </div>
-          <div className="c-container">
-            <div className="c-posters" data-posters>
-              {[
-                { n: "01", t: "Best Picture" },
-                { n: "02", t: "Best Direction" },
-                { n: "03", t: "Best Screenplay" },
-                { n: "04", t: "Best Cinematography" },
-                { n: "05", t: "Best Editing" },
-                { n: "06", t: "Best Sound Design" },
-                { n: "07", t: "Best Animation" },
-                { n: "08", t: "Best Documentary" },
-                { n: "09", t: "Audience Choice" },
-              ].map((p, i) => (
-                <article
-                  className="c-poster"
-                  data-poster
-                  data-cursor="play"
-                  key={p.n}
-                  style={{
-                    background: `linear-gradient(${150 + i * 24}deg, #1b1b20, #0a0a0c 70%)`,
-                  }}
-                >
-                  <div
-                    className="c-poster__img"
-                    style={{
-                      background:
-                        i % 3 === 0
-                          ? "radial-gradient(circle at 50% 30%, rgba(232,85,48,0.5), transparent 60%), radial-gradient(circle at 70% 90%, rgba(232,85,48,0.4), transparent 60%)"
-                          : i % 3 === 1
-                          ? "radial-gradient(circle at 30% 70%, rgba(255,122,77,0.4), transparent 55%), linear-gradient(180deg, #14161D, #050608)"
-                          : "radial-gradient(circle at 60% 40%, rgba(232,85,48,0.45), transparent 55%), radial-gradient(circle at 20% 80%, rgba(232,85,48,0.3), transparent 60%)",
-                    }}
-                  />
-                  <div className="c-poster__veil" />
-                  <div className="c-poster__shine" />
-                  <div className="c-poster__play" />
-                  <div className="c-poster__content">
-                    <div className="c-poster__no">No. {p.n}</div>
-                    <div className="c-poster__title">{p.t}</div>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ---------- FEATURED FILMS ---------- */}
-        <section className="c-section" id="films">
-          <div className="c-section__head">
-            <span className="c-kicker"><i />Now Showing<i /></span>
-            <h2 className="c-section__title" data-split="lines" data-reveal>
-              Featured <em>Selections</em>
-            </h2>
-            <p className="c-section__sub">Hover a frame to feel it breathe. The teaser stirs beneath your gaze.</p>
-          </div>
-          <div className="c-container">
-            <div className="c-films" data-films>
-              {[
-                { n: "F-001", t: "The Last Lantern", dir: "A. Mehra", run: "14:22", cat: "Drama", img: "/cinema/still-1.png", d: "A lamplighter walks a city that has forgotten how to ask for light." },
-                { n: "F-002", t: "Monsoon Letters", dir: "R. Nair", run: "09:48", cat: "Poetic Doc", img: "/cinema/still-2.png", d: "Ink runs down a windowpane. A grandmother dictates her last monsoon." },
-                { n: "F-003", t: "Static", dir: "K. Iyer", run: "06:30", cat: "Thriller", img: "/cinema/still-3.png", d: "Between two channels of a dead radio, a voice is still broadcasting." },
-                { n: "F-004", t: "Paper Boats", dir: "S. Kaur", run: "11:05", cat: "Animation", img: "/cinema/still-4.png", d: "Folded from a child's homework, a fleet sails toward a monsoon drain." },
-              ].map((f) => (
-                <article className="c-film" data-film key={f.n}>
-                  <div className="c-film__media" data-cursor="play">
-                    <span className="c-film__reel">REEL {f.n}</span>
-                    <img src={f.img} alt={f.t} loading="lazy" />
-                    <div className="c-film__play" />
-                    <div className="cinema-bg__grain c-grain" style={{ position: "absolute", inset: 0, opacity: 0.1 }} />
-                  </div>
-                  <div className="c-film__info">
-                    <div className="c-film__no">{f.cat}</div>
-                    <h3 className="c-film__title" data-reveal-words>{f.t}</h3>
-                    <p className="c-film__desc">{f.d}</p>
-                    <div className="c-film__meta">
-                      <span>Dir. <b>{f.dir}</b></span>
-                      <span>Runtime <b>{f.run}</b></span>
-                      <span>{f.n}</span>
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ---------- SCHEDULE ---------- */}
-        <section className="c-section" id="schedule">
-          <div className="c-section__head">
-            <span className="c-kicker"><i />Showtimes<i /></span>
-            <h2 className="c-section__title" data-split="lines" data-reveal>
-              Three nights, <em>one marquee.</em>
-            </h2>
-          </div>
-          <div className="c-container">
-            <div className="c-schedule__days" data-days>
-              {["Opening Night · TBA", "Main Screenings · TBA", "Awards Night · TBA"].map((d, i) => (
-                <button className={`c-day ${i === 0 ? "is-active" : ""}`} data-day={i} data-cursor="link" key={d}>{d}</button>
-              ))}
-            </div>
-            <div className="c-showtimes" data-showtimes>
-              {[
-                { t: "TBA", m: "Doors", h: "Grand Foyer · Welcome Reel", tag: "Soon" },
-                { t: "TBA", m: "Opening Film", h: "Main Hall · To Be Announced", tag: "Soon" },
-                { t: "TBA", m: "Q&A", h: "Stage · With Filmmakers", tag: "Soon" },
-                { t: "TBA", m: "Late Screening", h: "Annex · To Be Announced", tag: "Soon" },
-              ].map((s) => (
-                <div className="c-show" key={s.t + s.m}>
-                  <div className="c-show__time">{s.t}<span>{s.m}</span></div>
-                  <div>
-                    <div className="c-show__title">{s.m}</div>
-                    <div className="c-show__hall">{s.h}</div>
-                  </div>
-                  <div className={`c-show__tag ${s.tag === "Soon" ? "c-show__tag--live" : ""}`}>{s.tag}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ---------- GALLERY ---------- */}
-        <section className="c-section" id="gallery">
-          <div className="c-section__head">
-            <span className="c-kicker"><i />Archive<i /></span>
-            <h2 className="c-section__title" data-split="lines" data-reveal>
-              Frames from <em>editions past.</em>
-            </h2>
-          </div>
-          <div className="c-container">
-            <div className="c-gallery" data-gallery>
-              <div className="c-polaroids" data-polaroids>
-                {[
-                  { img: "/cinema/still-1.png", c: "Opening Night '22", r: -8 },
-                  { img: "/cinema/portrait-2.png", c: "Backstage", r: 4 },
-                  { img: "/cinema/still-3.png", c: "Q&A with jury", r: -5 },
-                  { img: "/cinema/portrait-3.png", c: "Award night", r: 7 },
-                ].map((p, i) => (
-                  <div
-                    className="c-polaroid"
-                    data-polaroid
-                    data-cursor="aperture"
-                    data-img={p.img}
-                    data-cap={p.c}
-                    key={i}
-                    style={{ transform: `rotate(${p.r}deg)` }}
-                  >
-                    <img src={p.img} alt={p.c} loading="lazy" />
-                    <span>{p.c}</span>
-                  </div>
-                ))}
-              </div>
-              <div className="c-filmstrip" data-filmstrip>
-                <div className="c-filmstrip__track" data-filmstrip-track>
-                  {[
-                    "/cinema/still-1.png", "/cinema/portrait-1.png", "/cinema/still-2.png",
-                    "/cinema/portrait-4.png", "/cinema/still-3.png", "/cinema/portrait-2.png",
-                    "/cinema/still-4.png", "/cinema/portrait-3.png",
-                    "/cinema/still-1.png", "/cinema/portrait-1.png", "/cinema/still-2.png",
-                    "/cinema/portrait-4.png",
-                  ].map((src, i) => (
-                    <div
-                      className="c-filmstrip__frame"
-                      data-cursor="aperture"
-                      data-img={src}
-                      data-cap={`Frame ${String(i + 1).padStart(2, "0")}`}
-                      key={i}
-                    >
-                      <img src={src} alt={`Frame ${i + 1}`} loading="lazy" />
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
           </div>
         </section>
 

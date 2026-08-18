@@ -337,3 +337,23 @@ Work Log:
 
 Stage Summary:
 - Verified: registration section shows a locked cage — padlock badge, "Tickets On Sale Soon", subtitle, blurred/dimmed form behind. Nav "Get Pass" has a small lock icon. All 9 form controls disabled. No errors. Lock is purely a visual/interaction restriction; underlying form + animation logic intact for later backend integration.
+
+---
+Task ID: cinema-deploy-cut
+Agent: main (Z.ai Code)
+Task: Remove Categories, Featured Films, Schedule, Gallery sections + Watch Trailer/Register hero buttons for deployment.
+
+Work Log:
+- Removed the Watch Trailer + Register buttons from the hero CTA, keeping only "Enter Festival".
+- Removed 4 full sections from page.tsx:
+  - CATEGORIES ("Nine categories. One spotlight." + 9 poster cards)
+  - FEATURED FILMS ("Featured Selections" + 4 film cards)
+  - SCHEDULE ("Showtimes — Three nights, one marquee." + day tabs + showtimes)
+  - GALLERY ("Frames from editions past." + polaroids + filmstrip + lightbox)
+- Updated nav links: removed Awards/Films/Schedule/Gallery, kept About + Journey, added Tickets → #register.
+- Flow now: Hero → Brochure → Projector → Journey → Register → Footer.
+- Left the corresponding CSS as harmless dead code (no DOM references it) to avoid risky edits before deploy.
+- Lint: 0/0. Browser: no errors.
+
+Stage Summary:
+- Verified: 4 sections removed (categories/films/schedule/gallery all return false). Remaining section IDs: hero, about, projector-section, journey, register. Hero CTA has only "Enter Festival". Nav links: About, Journey, Tickets. Clean deployment-ready flow.
